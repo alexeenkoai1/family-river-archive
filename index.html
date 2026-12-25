@@ -84,7 +84,7 @@ const jump=(text,v)=>`<button class="text" data-go="${v}">${text}${ic('right')}<
 const heading=(text,a='')=>`<div class="sectiontop"><h2>${text}</h2>${a}</div>`;
 const title=(t,p='',back='')=>`<div class="page">${back?action('К обзору','data-go="home"','left','text'):''}<h1>${t}</h1>${p?'<p>'+p+'</p>':''}</div>`;
 const external=(url,label='Открыть источник')=>`<a class="secondary" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${label}${ic('open')}</a>`;
-const av=(p,lg='')=>`<span class="avatar ${p.side} ${lg}" aria-hidden="true">${p.id==='mom'?ic('people'):p.name.split(' ').map((w,n,a)=>n===0||n===2?w[0]:'').join('')}</span>`;
+const av=(p,lg='')=>`<span class="avatar ${p.side} ${lg}" aria-hidden="true">${p.id==='mom'?ic('people'):p.id==='bro'?ic('people'):p.name.split(' ').map((w,n,a)=>n===0||n===2||a.length===2&&p.id==='gran'?w[0]:'').join('')}</span>`;
 const strip=a=>a.filter(Boolean).join(' · ');
 const row=(text,sub,attr,lead='doc',url='')=>`<${url?'a':'button'} class="row" ${attr} ${url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':''}>${lead.startsWith('<')?lead:'<span class="avatar src">'+ic(lead)+'</span>'}<span class="inner"><strong>${esc(text)}</strong>${sub?'<small>'+esc(sub)+'</small>':''}</span>${ic(url?'open':'chev','end')}</${url?'a':'button'}>`;
 const personRow=p=>row(p.name,strip([p.role,p.years||p.place]),'data-open="p/'+p.id+'"',av(p));
@@ -105,7 +105,7 @@ function home(){
  return `<section class="cover"><div class="sky">${sky}</div><div class="intro"><div class="badge">${ic('pin')}${D.place}</div><h1>${D.a}<br>и ${D.z}</h1>${action('Открыть древо','data-go="tree"','tree','primary')}</div></section>`
  +heading('Ветви семьи',jump('Все люди','people'))+`<div class="branches">${['a','z'].map(b=>`<button class="branch ${b}" data-branch="${b}"><span class="sprig">${sprig}</span><span class="label">${side[b]}</span><span class="big">${D[b]}</span><span class="go">${ic('right')}</span></button>`).join('')}</div>`
  +heading('Семейные истории',jump('Все истории','stories'))+cards(D.T.slice(0,3))
- +heading('Документы вблизи',jump('Весь архив','archive'))+list(['t63','vl','m62','ivan'].map(id=>srcRow(S[id])),true)
+ +heading('Документы вблизи',jump('Весь архив','archive'))+list(['t94','vl','m62','ivan','photo05','ninap'].map(id=>srcRow(S[id])),true)
 }
 function tree(){
  let pp=['v','gran','dad','mom','ilya'].map(k=>P[k]);
@@ -173,7 +173,7 @@ function personPage(p){
 }
 function sourcePage(s){
  const peers=D.P.filter(p=>p.refs.includes(s.id));
- const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action('К записи','data-do="target"','target','pill'):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
+ const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):''):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
  return `<span class="tag">${ic('calendar')}${strip([s.date,s.kind])}</span><h2>${s.title}</h2><p class="introline">${s.desc}</p><p class="small">${s.ref}</p>`+viewer+
  (s.url?`<div class="inline">${external(s.url,s.kind==='Описи'?'Открыть опись':'Открыть источник')}${s.scan?action('Сохранить лист','data-do="scan"','download','text'):''}</div>`:'')+
  (peers.length?group('Связанные записи',people(peers)):'')
@@ -215,7 +215,7 @@ function setZoom(z,move=false){
  if(move&&box)center=[(box[0]+box[2]/2)/100,(box[1]+box[3]/2)/100];
  vp.scrollTo({left:center[0]*fr.clientWidth-vp.clientWidth/2,top:center[1]*fr.clientHeight-vp.clientHeight/2})
 }
-function target(){let s=S[trail.at(-1).key.split('/')[1]];if(s?.box)setZoom(Math.min(5,Math.round(1000/s.box[2])*.1),true)}
+function target(){let s=S[trail.at(-1).key.split('/')[1]];if(s?.box&&$('.mark')){let [x,y,w,h]=s.box;$('.mark').style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'}if(s?.box)setZoom(Math.min(5,Math.round(1000/s.box[2])*.1),true)}
 async function loadPage(s,key){
  const fr=$('.frame');zoom=1;
  try{
@@ -256,6 +256,7 @@ document.addEventListener('click',async e=>{
   case 'back':trail.pop();if(trail.length)pop(trail.at(-1).key,true);else endDialog();break;
   case 'bookmark':fav=fav.includes(cur)?fav.filter(x=>x!==cur):[cur,...fav];try{localStorage.setItem('family-library-v1',JSON.stringify(fav))}catch{}updateBookmark();break;
   case 'target':target();break;
+  case 'grand':{let s=S[id],box=s.box;s.box=[78,64,18.5,17];let mark=$('.mark');if(mark)mark.style.cssText='left:78%;top:64%;width:18.5%;height:17%';target();s.box=box;break}
   case 'out':setZoom(zoom/1.5);break;
   case 'in':setZoom(zoom*1.5);break;
   case 'fit':{let vp=$('.viewport'),fr=$('.frame');if(!vp||!fr.querySelector('img'))break;let r=fr.clientWidth/fr.clientHeight;zoom=Math.min(1,window.innerHeight*.58*r/vp.clientWidth);fr.style.width=(100*zoom)+'%';$('.toolnum').textContent=Math.round(100*zoom)+'%';vp.scrollTo(0,0);break}
