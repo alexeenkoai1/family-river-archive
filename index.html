@@ -83,6 +83,14 @@ dialog{background:var(--page);color:var(--ink);border:0;outline:0;padding:0;bord
 @media print{.house>.grid{display:grid!important}}
 @media(max-width:820px){.grandpair{background:#e2e9da;padding:5px;border-radius:22px;gap:4px}.treepage .grandpair .node{justify-content:flex-start;border-radius:17px}.grandpair .inner{flex:1;text-align:left}}
 .uncle .row{scroll-margin-block:110px}.uncle .grid{margin:0}.uncle .row:hover{background:#e4ecda}.recordtree .node:active{transform:none}
+.presslead{display:flex;align-items:center;justify-content:space-between;gap:28px;background:#ffedcf;color:#342e19;padding:clamp(20px,3vw,34px);border-radius:34px 34px 10px 34px;margin:21px 0 0}
+.presslead p{margin:8px 0 0;max-width:620px;text-wrap:pretty;line-height:1.55}
+.presslead label{display:grid;flex:none;gap:8px;font-size:14px;font-weight:560}
+#press-year{appearance:auto;min-width:212px;width:100%;padding:14px 18px;font:inherit;font-size:17px;border-radius:20px;border:1px solid #9c835e;color:#253c2c;background:#fffcf4;cursor:pointer}
+#press-year:focus-visible{outline:3px solid #226741;outline-offset:3px}
+.presslead+.inline{margin:16px 0;flex-wrap:wrap}
+@media(max-width:740px){.presslead{display:grid;gap:16px;border-radius:26px 26px 8px 26px}.presslead h2{font-size:29px}#press-year{min-width:0}.presslead+.inline{gap:4px}.presslead+.inline button{font-size:15px}}
+
 </style>
 </head><body>
 <div id="gate" hidden><div class="wrap"><div class="logo"><svg aria-hidden="true" viewBox="0 0 42 46" xmlns="http://www.w3.org/2000/svg"><path d="M21 43V23m0 16L10 28m11 10 11-11" fill="none" stroke="#326343" stroke-width="3.3" stroke-linecap="round"/><path d="M21 0Q5 13 21 24Q37 13 21 0" fill="#36694d"/><path d="M1 12Q-2 30 18.5 31Q21 14 1 12" fill="#709840"/><path d="M41 12Q44 30 23.5 31Q21 14 41 12" fill="#e69a36"/><path d="M6 34Q8 45 19 43Q19 33 6 34" fill="#d87e36"/><path d="M36 34Q34 45 23 43Q23 33 36 34" fill="#47754a"/></svg>Родословная</div><div class="cover login"><div class="sky"><img class="river" src="river.webp" alt=""></div>
@@ -161,7 +169,7 @@ const people=(pp,grid=false)=>list(pp.map(personRow),grid);
 const group=(label,content)=>`<h3 class="group">${label}</h3>${content}`;
 const fields=(t,p='Поиск по именам, местам и документам')=>`<label class="field">${ic('search')}<input type="search" id="${t}" placeholder="${p}" aria-label="${p}" autocomplete="off"></label>`;
 const chips=(data,value,act)=>`<div class="chips">${Object.entries(data).map(([k,label])=>`<button class="chip" data-${act}="${esc(k)}" aria-pressed="${k===value}">${esc(label)}</button>`).join('')}</div>`;
-const art={tf:['tvoice',27],pair:['roman11',18],gkids:['kv09',55],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
+const art={tf:['tvoice',27],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
 function cards(ts){return '<div class="stories">'+ts.map(t=>{
  let [id,y]=art[t.id]||['',0],s=S[id];let preview=s?.scan?`<img alt="" data-thumb="${id}" style="object-position:50% ${y}%">`:sky;
  return `<button class="story" data-open="t/${t.id}"><span class="preview">${preview}<span class="go">${ic('open')}</span></span><span class="copy"><span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><span class="big" style="font-size:clamp(23px,1.93vw,30px)">${t.title}</span><span>${t.intro}</span></span></button>`
@@ -170,7 +178,8 @@ function home(){
  return `<section class="cover"><div class="sky">${sky}</div><div class="intro"><div class="badge">${ic('pin')}${D.place}</div><h1>${D.a}<br>и ${D.z}</h1>${action('Открыть древо','data-go="tree"','tree','primary')}</div></section>`
  +heading('Ветви семьи',jump('Все люди','people'))+`<div class="branches">${['a','z'].map(b=>`<button class="branch ${b}" data-branch="${b}"><span class="sprig">${sprig}</span><span class="label">${side[b]}</span><span class="big">${D[b]}</span><span class="go">${ic('right')}</span></button>`).join('')}</div>`
  +heading('Семейные истории',jump('Все истории','stories'))+cards(D.T.slice(0,3))
- +heading('Документы вблизи',jump('Весь архив','archive'))+list(['mother04','ob2','tvoice','tcand','ivan75','g60','vc71','m62'].map(id=>srcRow(S[id])),true)
+ +heading('Каргатские газеты',action('Все выпуски','data-do="press"','stories','text'))+list(['g03','gmeet','mother04','ob2','tvoice','g18'].map(id=>srcRow(S[id])),true)
+ +heading('Документы вблизи',jump('Весь архив','archive'))+list(['tcand','ivan75','g60','vc71','m62','bros'].map(id=>srcRow(S[id])),true)
 }
 function tree(){
  const node=k=>{const p=P[k];return `<button class="node ${p.side}" data-open="p/${p.id}">${av(p)}<span class="inner"><small>${p.role}</small><strong>${p.name}</strong></span>${ic('chev')}</button>`};
@@ -204,8 +213,30 @@ function fillPeople(q=''){
  $('#persons').innerHTML=(kin.length?people(kin,true):'')+ (others.length?group('Связь с основным древом не установлена',people(others,true)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.')
 }
 function stories(){return title('Истории','Газетные очерки, наградные листы и воспоминания. У каждой истории есть ссылки на документы.')+cards(D.T.slice(0,6))+heading('По следам однофамильцев')+cards(D.T.slice(6,9))+heading('Места и воспоминания')+cards(D.T.slice(9))}
+let pressYear='all';
+function localPress(){
+ const all=Object.values(D.press).flat(), selected=D.press[pressYear];
+ const relevant=D.S.filter(s=>/\/nso\/(kargat|chulim)\//.test(s.url||''));
+ const pic=selected?relevant.filter(s=>s.url.includes('/'+pressYear+'/')).sort((a,b)=>parseInt(a.url.split('/'+pressYear+'/')[1])-parseInt(b.url.split('/'+pressYear+'/')[1])):['g03','gmeet','g18','g60','zvoz','help02','gtalk','grem','t94','tvoice','i62','t62lead','bros','mother04','ob2','ivan75','gfather','gpho'].map(k=>S[k]);
+ const binders=D.books.filter(x=>x[0]==='Редакция районной газеты'&&(pressYear==='all'||x[2]===pressYear));
+ const options=Object.keys(D.press).map(y=>'<option value="'+y+'" '+(y===pressYear?'selected':'')+'>'+y+' · '+D.press[y].length+'</option>').join('');
+ const tab=(label,items)=>'<details class="house"><summary><span>'+label+'</span><span class="cnt">'+items.length+'</span>'+ic('chev')+'</summary>'+list(items,true)+'</details>';
+ const issueRows=(arr)=>arr.map(([number,n,u])=>row('№ '+number.replace(/^0+/,'').replace(/-/g,'–'),(u.includes('po_leninskomu_puti')?'По ленинскому пути':'За изобилие')+' · полос с текстом '+n,'','open',u));
+ const intro='<div class="presslead"><div><h2>Каргатские газеты</h2><p>В избранном собраны семейные публикации. Выберите год, чтобы открыть номера в библиотеке. Сведения о подшивках без онлайн-копий находятся ниже.</p></div><label>Год и число выпусков<select id="press-year"><option value="all">Избранное</option>'+options+'</select></label></div>';
+ const selection=pic.length?group(selected?'О семье за '+pressYear+' год':'Избранные страницы',list(pic.map(srcRow),true)):'<p class="note">За этот год нет отдельных вырезок в семейной подборке. Подшивку можно открыть ниже.</p>';
+ const issues=selected?[tab('Все выпуски за '+pressYear+' год',issueRows(selected))]:[];
+ if(binders.length)issues.push(tab('Годовые комплекты в районном архиве',binders.map(([,ref,yr,t,num,u])=>row(yr+' · '+ref,t,'','archive',u))));
+ if(!selected){
+  issues.push(tab('Подшивки в РГБ',D.books.filter(b=>b[0]==='Каргатская газета в РГБ').map(([,ref,yr,t,num,u])=>row(t,ref,'','archive',u))));
+  const units=D.shelves.map(([y,n,code])=>row(n,'Шифр НГОНБ · '+code,'','archive','https://poisk.ngonb.ru/opacg/'));
+  issues.push(tab('Тома в областной библиотеке',units))
+ }
+ return intro+'<div class="inline">'+action('Лист о семье · PDF','data-file="sheet"','download')+action('Поздравления','data-open="t/gkids"','stories','text')+'</div>'+selection+(selected?'':group('Где хранятся подшивки','<p class="small">Здесь указаны архивные шифры и номера. Ссылки РГБ и районного архива ведут в карточки. Шифры областной библиотеки можно искать в её каталоге.</p>'))+'<div class="houses">'+issues.join('')+'</div><p class="small">В указателе '+all.length.toLocaleString('ru-RU')+' выпусков районной и межрайонной газеты. В библиотеке удалось проверить текст на '+all.reduce((a,b)=>a+b[1],0).toLocaleString('ru-RU')+' полосах. Распознавание иногда пропускает строки. Вырезки открываются и без интернета в автономной копии. Для перехода к целым выпускам и описям нужен интернет.</p>';
+}
+document.addEventListener('change',e=>{if(e.target.id!=='press-year')return;pressYear=e.target.value;render('archive',false);$('#press-year').focus({preventScroll:true})});
 function archive(){
- let sub=chips({docs:'Источники · '+D.S.length,books:'Описи дел · '+D.books.length,letters:'Запросы в архив',files:'Выгрузки'},section,'section');
+ let sub=chips({docs:'Источники · '+D.S.length,press:'Газеты',books:'Описи дел · '+D.books.length,letters:'Запросы в архив',files:'Выгрузки'},section,'section');
+ if(section==='press')return title('Архив','Первоисточники, описи и материалы для продолжения поиска.')+sub+localPress();
  let body='';
  if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
  if(section==='books')body=`<p class="note">Карточки районных и областных архивов. Ссылки открывают сайт соответствующего архива. В них указаны шифр и объём каждого дела. Сами записи о жильцах и сотрудниках предстоит получить в архиве.</p>`+group('Место или учреждение',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+list(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
@@ -218,7 +249,7 @@ function fillDocs(q=''){
  $('#docs').innerHTML=arr.length?list(arr.map(srcRow),true):empty('Нет совпадений. Попробуйте другой запрос или выберите «Все».')
 }
 function downloads(){
- return group('Данные для семейной программы',list([row('Gramps','Семейные группы, ссылки на документы и примечания.','data-file="gramps"','download'),row('GEDCOM 5.5.1','Для импорта в другие генеалогические программы.','data-file="ged"','download'),row('Список источников','Таблица с датами, ссылками и архивными шифрами.','data-file="csv"','download')]))+`<p class="note" style="margin-top:20px">Выгрузки содержат имена родных. Сохраните их в личной папке. Оригиналы изображений находятся в папке scans полного семейного архива.</p>`
+ return group('Для печати',list([row('Лист о семье · PDF','Портрет, газетные вырезки и ссылки на оригиналы.','data-file="sheet"','download')]))+group('Данные для семейной программы',list([row('Gramps','Семейные группы, ссылки на документы и примечания.','data-file="gramps"','download'),row('GEDCOM 5.5.1','Для импорта в другие генеалогические программы.','data-file="ged"','download'),row('Список источников','Таблица с датами, ссылками и архивными шифрами.','data-file="csv"','download')]))+`<p class="note" style="margin-top:20px">Выгрузки содержат имена родных. Сохраните их в личной папке. Оригиналы изображений находятся в папке scans полного семейного архива.</p>`
 }
 function saved(){let a=fav.map(k=>{let [type,id]=k.split('/');return type==='p'&&P[id]?personRow(P[id]):type==='s'&&S[id]?srcRow(S[id]):type==='t'&&T[id]?storyRow(T[id]):''}).filter(Boolean);return title('Закладки','Сохраняются в этом браузере. В закладках остаются только номера записей.',true)+(a.length?list(a):empty('Откройте человека, историю или источник и нажмите на значок закладки.'))}
 function method(){return title('Как устроен поиск','Материалы проверены 26 декабря 2026 года.',true)+`<section class="method">${D.method.map(([h,...ps])=>group(h,ps.map(p=>'<p>'+p+'</p>').join(''))).join('')}${group('Инструменты исследования',external('https://github.com/DenisSergeevitch/ex-ussr-kinship-research','Поиск и проверка свидетельств')+' '+external('https://github.com/gramps-project/gramps','Gramps'))}${jump('Перейти к архиву','archive')}</section>`}
@@ -243,6 +274,7 @@ function personPage(p){
  const compare=({gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
  return av(p,'large')+`<span class="tag">${p.family?p.role:'Вне основного древа · '+p.role}</span><h2>${p.name}</h2><p class="introline">${p.bio}</p>`+
  (p.place||p.years?`<p class="tag" style="margin-top:16px">${ic(p.place?'pin':'calendar')}${strip([p.place,p.years])}</p>`:'')+
+ (p.id==='ge'?'<div class="inline">'+action('Лист о семье · PDF','data-file="sheet"','download')+action('Подписи родных','data-open="s/g03"','stories','text')+'</div>':'')+
  (rels.length?group('Семейные связи',list(rels)):'')+
  (compare?group('Для сравнения',people(compare.map(id=>P[id]))):'')+
  (texts.length?group('Истории',list(texts.map(storyRow))):'')+
@@ -326,8 +358,10 @@ document.addEventListener('click',async e=>{
   let input=$('#peopleSearch')||$('#docSearch');
   if(prev&&input){input.value=prev;input.dispatchEvent(new Event('input',{bubbles:true}))}
  }
+ else if(d.file==='sheet')download(base64(D.exports.sheet),'Family.pdf','application/pdf');
  else if(d.file)download(base64(D.exports[d.file]),d.file==='csv'?'Sources.csv':'Family.'+d.file);
  else switch(d.do){
+  case 'press':section='press';pressYear='all';render('archive');break;
   case 'search':pop('find');break;
   case 'close':endDialog();break;
   case 'back':trail.pop();if(trail.length)pop(trail.at(-1).key,true);else endDialog();break;
