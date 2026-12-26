@@ -339,7 +339,7 @@ dialog{background:var(--page);color:var(--ink);border:0;outline:0;padding:0;bord
 .nblock .house .row:hover{background:#f9f8ef}
 .nblock .row small{line-height:1.35}
 @media(min-width:1040px){
- .album{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
  .albumcard{grid-template-columns:39% minmax(0,1fr)}
  .albumcard:first-child{background:#f2ecdc}
  .albumcard:nth-child(2){background:#f5ece5}
@@ -351,7 +351,7 @@ dialog{background:var(--page);color:var(--ink);border:0;outline:0;padding:0;bord
  .shot>span:last-child{left:8px;bottom:9px;font-size:12px;padding:6px 9px}
 }
 @media(min-width:641px) and (max-width:1039px){
- .album{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .album{grid-template-columns:repeat(2,minmax(0,1fr))}
  .albumcard{display:flex;flex-direction:column;align-items:stretch}
  .shot{min-height:auto;aspect-ratio:1.22;border-radius:24px 24px 6px 6px}
  .albumtext{flex:1;align-items:start;justify-content:flex-start;padding:15px}
@@ -458,7 +458,7 @@ const side={a:'По отцу',z:'По матери',both:'Семья'};
 const sprig=$('#sprig').innerHTML,sky=$('#hero').innerHTML;
 const cache=new Map();
 let fav=[];
-try{fav=JSON.parse(localStorage.getItem('family-library-v1'))||[]}catch{}
+try{fav=JSON.parse(localStorage.getItem('family-library-v1'))||[];fav=[...new Set(fav.map(k=>k==='s/qfwarsemen'?'s/saplist':k))]}catch{}
 async function unseal(path,key){
  const response=await fetch(path,{cache:'no-store',referrerPolicy:'no-referrer'});
  if(!response.ok)throw Error('offline');
@@ -493,7 +493,7 @@ const people=(pp,grid=false)=>list(pp.map(personRow),grid);
 const group=(label,content)=>`<h3 class="group">${label}</h3>${content}`;
 const fields=(t,p='Поиск по именам, местам и документам')=>`<label class="field">${ic('search')}<input type="search" id="${t}" placeholder="${p}" aria-label="${p}" autocomplete="off"></label>`;
 const chips=(data,value,act)=>`<div class="chips">${Object.entries(data).map(([k,label])=>`<button class="chip" data-${act}="${esc(k)}" aria-pressed="${k===value}">${esc(label)}</button>`).join('')}</div>`;
-const art={roots:['pt1911',23],ptwar:['ptstar',23],ptvillage:['pt1904',34],soldier:['polk',32],director:['zg',20],olstory:['mxolmother12',95],winter:['mxdeleg09',85],dates:['mother04',96],dairy:['txhonor',11],tf:['tp61',65],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
+const art={roots:['pt1911',23],ptwar:['ptstar',23],ptvillage:['pt1904',34],soldier:['polk',32],after42:['film1',34],director:['zg',20],olstory:['mxolmother12',95],winter:['mxdeleg09',85],dates:['mother04',96],dairy:['txhonor',11],tf:['tp61',65],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
 function cards(ts){return '<div class="stories">'+ts.map(t=>{
  let [id,y]=art[t.id]||['',0],s=S[id];let preview=s?.scan?`<img alt="" data-thumb="${id}" style="object-position:50% ${y}%">`:sky;
  const frame={olstory:['mxolmother12',78.2,91.3,36.8],tf:['tp61',72.1,64.4,35.6],pair:['roman11',40.7,22.3,55],winter:['mxdeleg09',65.5,80.8,27.1],musy:['gmeet',22.7,20.8,47]};Object.assign(frame,D.reader.frames);if(frame[t.id])preview=crop(frame[t.id],'band');
@@ -511,7 +511,7 @@ function home(){
  '<div class="branches" aria-label="Ветви семьи">'+branches+'</div>'+
  latestLeaves()+homeRead()+
  heading('Семейный альбом',jump('Все люди','people'))+'<div class="album">'+faces+'</div>'+
- heading('Истории семьи',jump('Все истории','stories'))+cards([T.roots,T.ptwar,T.soldier])+
+ heading('Истории семьи',jump('Все истории','stories'))+cards([T.soldier,T.after42,T.roots])+
  heading(D.reader.pressTitle,action('Все выпуски','data-do="press"','stories','text'))+list(['tp61','mxdeleg09','txhonor','mxwatch10'].map(id=>srcRow(S[id])),true)
 }
 let treeView='roots', storyView='close';
@@ -530,7 +530,7 @@ function tree(){
  group('По маминой линии','<div class="uncle">'+list([row(P.unc.name,'Брат мамы','data-open="p/unc"',av(P.unc)),row(P.ge.name,'Родство подтверждено семьёй','data-open="p/ge"',av(P.ge))],true)+'</div>')+
  '<div class="inline">'+action(D.reader.familyTitle,'data-treeview="kin"','tree')+action('Родные из села','data-treeview="place"','people','text')+'</div>'+
  group('Родственники из семейных рассказов',list([personRow(P.pt),storyRow(T.roots)],true))+
- group('Великая Отечественная война',list([personRow(P.fighter),storyRow(T.soldier),storyRow(T.ptwar)],true))
+ group('Великая Отечественная война',list([personRow(P.fighter),storyRow(T.soldier),storyRow(T.after42),storyRow(T.ptwar)],true))
 }
 function directory(){
  const f={family:'Наша семья',a:'По отцу',z:'По матери',leads:'Другие записи',all:'Все записи'};
@@ -557,7 +557,7 @@ function fillPeople(q=''){
  $('#persons').innerHTML=(kin.length?portions(kin.map(personRow),true,12):'')+ (others.length?group('Связь с основным древом не установлена',portions(others.map(personRow),true,10)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.');thumbs()
 }
 function stories(){
- const sets={added:D.reader.added,close:['roots','ptwar','ptvillage','pair','soldier','tf','vf','gkids','olstory','mf','ivf','dates'],life:['winter','dairy','director','musy','land'],more:['anm','grf','medf']};
+ const sets={added:D.reader.added,close:['soldier','after42','roots','ptwar','ptvillage','pair','tf','vf','gkids','olstory','mf','ivf','dates'],life:['winter','dairy','director','musy','land'],more:['anm','grf','medf']};
  return title('Истории')+action('Кто кому родня','data-go="guide"','stories','primary openstory')+(storyView==='added'?'<div class="new-links"><p>'+esc(D.reader.leavesTitle)+'</p>'+batchLink()+'</div>':'')+chips({added:'Новые находки',close:'Близкие',life:'Воспоминания и быт',more:'Другие семьи'},storyView,'storyview')+cards(sets[storyView].map(id=>T[id]))
 }
 let pressYear='all';
@@ -596,7 +596,7 @@ function fillDocs(q=''){
  $('#docs').innerHTML=arr.length?'<div class="found" aria-live="polite">Найдено '+arr.length+'</div>'+portions(arr.map(srcRow),true,10):empty('Нет совпадений. Попробуйте другой запрос или выберите «Все».')
 }
 function downloads(){
- return group('Для печати',list([row('Лист о семье · PDF','Портрет, газетные вырезки и ссылки на оригиналы.','data-file="sheet"','download')]))+group('Данные для семейной программы',list([row('Gramps','Семейные группы, ссылки на документы и примечания.','data-file="gramps"','download'),row('GEDCOM 5.5.1','Для импорта в другие генеалогические программы.','data-file="ged"','download'),row('Список источников','Таблица с датами, ссылками и архивными шифрами.','data-file="csv"','download')]))+`<p class="note" style="margin-top:20px">Выгрузки содержат имена родных. Сохраните их в личной папке. Оригиналы изображений находятся в папке scans полного семейного архива.</p>`
+ return group('Для печати',list([row('Биография фронтовика · PDF','Фото, два листа допроса, перевод и сопоставление записей.','data-file="record"','download'),row('Лист о семье · PDF','Портрет, газетные вырезки и ссылки на оригиналы.','data-file="sheet"','download')]))+group('Данные для семейной программы',list([row('Gramps','Семейные группы, ссылки на документы и примечания.','data-file="gramps"','download'),row('GEDCOM 5.5.1','Для импорта в другие генеалогические программы.','data-file="ged"','download'),row('Список источников','Таблица с датами, ссылками и архивными шифрами.','data-file="csv"','download')]))+`<p class="note" style="margin-top:20px">Выгрузки содержат имена родных. Сохраните их в личной папке. Оригиналы изображений находятся в папке scans полного семейного архива.</p>`
 }
 function saved(){let a=fav.map(k=>{let [type,id]=k.split('/');return type==='p'&&P[id]?personRow(P[id]):type==='s'&&S[id]?srcRow(S[id]):type==='t'&&T[id]?storyRow(T[id]):''}).filter(Boolean);return title('Закладки','Сохраняются в этом браузере. В закладках остаются только номера записей.',true)+(a.length?list(a):empty('Откройте человека, историю или источник и нажмите на значок закладки.'))}
 function method(){
@@ -678,6 +678,7 @@ function articlePage(t){
  const rows=[...new Set(t.refs)].map(k=>srcRow(S[k]));
  return '<span class="tag">'+ic('stories')+esc(t.scope||side[t.side])+' · '+storyLabel(t)+'</span><h2>'+esc(t.title)+'</h2><p class="introline">'+esc(t.intro)+'</p>'+
  '<section class="houses chapter">'+content+'</section>'+
+ (['soldier','after42'].includes(t.id)?group('Продолжить чтение',list([storyRow(T[t.id==='soldier'?'after42':'soldier']),row('Скачать биографию · PDF','Портрет, подлинники и перевод допроса.','data-file="record"','download')])):'')+
  '<div class="houses aux">'+fold('Люди в этой истории',people(t.who.map(id=>P[id])),t.who.length)+fold('Все источники',portions(rows),rows.length)+'</div>'
 }
 function personContent(p){
@@ -687,7 +688,7 @@ function personContent(p){
   return {r,o,name,link:row(o.name,name,'data-open="p/'+o.id+'"',av(o))}
  });
  const texts=D.T.filter(t=>t.who.includes(p.id)),shots=D.reader.shots[p.id]||[];
- const compare=D.reader.other[p.id]||({mt:['mt2'],mt2:['mt'],fighter:['unc','polk14','war14'],war14:['polk14','fighter'],polk14:['fighter','war14','sem25'],vp11:['vladik'],vladik:['vp11'],sem25:['polk14'],gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['fighter','se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
+ const compare=D.reader.other[p.id]||({mt:['mt2'],mt2:['mt'],fighter:['unc','polk14','war14'],war14:['polk14','fighter'],polk14:['fighter','war14','sem25','nik20','ev'],nik20:['polk14'],vp11:['vladik'],vladik:['vp11'],sem25:['polk14'],gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['fighter','se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
  const tabs={main:'Главное'};
  if(links.length||compare)tabs.kin='Родные';
  tabs.refs='Источники';
@@ -705,6 +706,7 @@ function personContent(p){
   content=(shots.length?group('Фотографии',list(shots.map(id=>srcRow(S[id])))):'')+
     group('Все источники · '+refs.length,portions(refs.map(id=>srcRow(S[id]))))+
     (p.id==='ge'?action('Лист о семье · PDF','data-file="sheet"','download'):'')
+    +(['fighter','polk14','war14'].includes(p.id)?action('Скачать биографию · PDF','data-file="record"','download'):'')
  }else{
   content=birthList(p)+(links.length?group('Близкие',list(links.slice(0,3).map(a=>a.link)))+(links.length>3?action('Все связи · '+links.length,'data-panel="kin"','people','text'):''):'')+
    (texts.length?group('Истории',portions(texts.map(storyRow),false,3)):'')+
@@ -717,7 +719,7 @@ function shortDescription(s){
  return fold('Что видно на странице',prose(s.desc),'',false,'caption')
 }
 function relatedSheets(id){
- const sets=[['polk','served'],['film1','film2','lookup'],['malK','malV','par14'],['mxolmother12','max09'],['mxvladmas11','mxvladpool11'],['zg','vote17','work00'],['mother04','kxmar04','mother04b'],['max09','kxmax09'],['ob2','kxivan12','ob1'],['zmem','kxzina20'],['mxhorse09','mxreply09'],['mxdeleg09','mxhalit02'],['tp61','tvoice','txhonor'],['txquarter','txmay'],['set','t62lead','tree'],['bros','bros2'],['ivan75','ivanissue','gfather']];
+ const sets=[['polk','served','kuib','sibsem'],['film1','film2','lookup','kuib','film0'],['kuibn','kuib','gol6','mal41'],['mal1','ev1','ev2','malkol'],['malK','malV','par14'],['mxolmother12','max09'],['mxvladmas11','mxvladpool11'],['zg','vote17','work00'],['mother04','kxmar04','mother04b'],['max09','kxmax09'],['ob2','kxivan12','ob1'],['zmem','kxzina20'],['mxhorse09','mxreply09'],['mxdeleg09','mxhalit02'],['tp61','tvoice','txhonor'],['txquarter','txmay'],['set','t62lead','tree'],['bros','bros2'],['ivan75','ivanissue','gfather']];
  const ids=[...new Set([...sets,...D.reader.related].filter(x=>x.includes(id)).flat())];
  return ids.length?group('Сверить с другой страницей',list(ids.filter(k=>k!==id).map(k=>srcRow(S[k])))):''
 }
@@ -864,6 +866,13 @@ document.addEventListener('click',async e=>{
   const attr=['filter','category','book','section'].find(k=>d[k]);main.querySelector('[data-'+attr+'][aria-pressed=true]')?.focus({preventScroll:true});
  }
  else if(d.file==='sheet')download(base64(D.exports.sheet),'Family.pdf','application/pdf');
+ else if(d.file==='record'){
+  const previous=el.innerHTML;el.disabled=true;el.setAttribute('aria-busy','true');el.textContent='Готовим PDF…';
+  let ok=false;
+  try{const content=off?base64(D.exports.record):await unseal('book.bin',K);await download(content,'Biography-1914.pdf','application/pdf');ok=true}
+  catch(err){el.textContent='PDF не загрузился. Повторить'}
+  finally{el.disabled=false;el.removeAttribute('aria-busy');if(ok)el.innerHTML=previous}
+ }
  else if(d.file)download(base64(D.exports[d.file]),d.file==='csv'?'Sources.csv':'Family.'+d.file);
  else switch(d.do){
   case 'added':storyView='added';render('stories');break;
