@@ -18,6 +18,71 @@ dialog{background:var(--page);color:var(--ink);border:0;outline:0;padding:0;bord
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}.bar{height:70px}.logo{font-size:20px}.bar .logo svg{width:33px;height:34px}.tools{gap:6px}.circle{width:43px;height:43px}.circle svg{width:22px;height:22px}.cover{aspect-ratio:auto;min-height:0;align-items:flex-start;border-radius:30px;background:var(--cream)}.cover .sky{height:auto;inset:auto 0 0;aspect-ratio:1.75;overflow:hidden}.cover .sky img{height:100%;max-width:none;width:100%;object-position:94% bottom;object-fit:cover}.sky:after,#gate .cover .sky:after{background:linear-gradient(180deg,var(--cream) 0%,#feefd266 12%,transparent 36%)}.intro{padding:26px 22px 47%}.intro .badge{max-width:none;align-items:center;font-size:clamp(12px,3.3vw,15px);gap:5px}.intro .badge svg{width:16px}.intro h1{font-size:clamp(37px,9.85vw,56px);line-height:1.04;margin:16px 0 18px}.intro .primary{position:relative;min-height:46px;font-size:15px;padding:0 19px}.primary{min-height:49px}.sectiontop{gap:4px;margin:29px 0 14px}.sectiontop h2{font-size:clamp(25px,6.6vw,32px)}.sectiontop .text{font-size:14px;padding:0 10px;gap:5px}.branches,.stories,.twins{grid-template-columns:1fr;gap:12px}.branch{min-height:151px;padding:20px 23px;border-radius:26px}.branch .big{font-size:clamp(31px,7.8vw,40px);margin:2px 0 13px}.branch .label{font-size:14px}.branch .sprig{width:min(43%,193px)}.branch.z .sprig{width:min(41%,180px)}.branch .sprig img,.branch.z .sprig img{bottom:-11%}.branch .go{width:39px;height:39px}.branch .go svg{width:22px}.branches+.sectiontop{margin-top:30px}.story .copy{padding:19px 21px 24px}.page{padding:16px 0 22px}.page h1{font-size:37px}.page p{font-size:16px}.grid .row,.row{padding:14px;gap:11px}.avatar{width:45px;height:45px;font-size:17px}.row>.end{width:18px}.row small{font-size:13px}.note,.callout{font-size:15px;padding:19px}.treepage{padding:14px 10px;gap:40px 4%;border-radius:27px}.treepage .node{padding:14px 10px;min-height:150px;gap:8px;border-radius:19px}.treepage .node .inner strong{font-size:clamp(14px,3.8vw,17px);overflow-wrap:anywhere;line-height:1.24}.node .inner small{font-size:12px}.treepage .node .avatar{height:38px;width:38px;font-size:15px}.treepage .node:nth-child(-n+2):after{height:40px}.treepage .node:nth-child(3):after,.treepage .node:nth-child(4):after{height:21px;width:55%}.node.both:before{height:22px}.treepage .node.both{width:65%;min-height:100px;align-items:center;text-align:center}.chips{gap:6px;margin-bottom:17px}.chip{font-size:14px;padding:10px 14px}.sheet{padding:10px 20px max(30px,env(safe-area-inset-bottom))}.modalbar{padding:11px 14px 7px 19px}.modalbar .circle{width:41px;height:41px}.modalbar span{font-size:14px}dialog{border-radius:28px 28px 0 0;margin:auto auto 0;width:100%;max-width:100%;max-height:94dvh}.sheet h2{font-size:31px}.sheet .introline{font-size:18px}.sheet article{font-size:17px}.sheet .tag{font-size:14px}.sheet .inline a,.sheet .inline button{font-size:15px}.sheet h3{font-size:23px}.sheet .row{padding:12px}.tail button{font-size:13px;padding:10px 6px}.toast{bottom:99px;width:max-content;max-width:88vw}#gate .logo{margin:23px 0}.login .sky{opacity:1}.login #lock{width:100%;margin:0;padding:24px 21px 53%}#lock h1{font-size:36px}.entry{margin-top:16px}.entry input{min-height:49px}.privacy{font-size:14px;text-align:left;padding:0 10px}.toolbar{gap:6px}.toolbar .pill{padding:0 12px}.letter{padding:15px}.method li{font-size:16px}.method ul{padding-left:22px}}
 @media(max-width:370px){.wrap{width:calc(100% - 22px)}.intro{padding-left:16px;padding-right:10px}.intro h1{font-size:9.85vw}.logo{font-size:18px}.branch{padding:18px}.branch .big{font-size:28px}.sectiontop .text{font-size:13px}.sheet{padding-left:15px;padding-right:15px}.row small{font-size:12px}.sheet .row .avatar{width:35px;height:38px}.tools{gap:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}@media print{header,footer,.inline,.tools,.primary,.chips,.modalbar,.text,.toolbar{display:none!important}.wrap,dialog{width:100%;max-width:100%}body:has(dialog[open]) #site{display:none}dialog[open],.sheet,.viewport{display:block;position:static;overflow:visible;max-height:none;box-shadow:none}.story,.node,.row{break-inside:avoid}.sheet{padding:0}.frame{width:100%!important}body{background:#fff}}
+.grandpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;position:relative}
+.grandpair:after{content:"";position:absolute;left:50%;height:28px;top:calc(100% + 26px);border-left:3px solid #96ad93}
+.treepage .grandpair .node{min-width:0;padding:16px;flex-direction:column;align-items:flex-start;gap:12px}
+.treepage .grandpair .node .avatar{width:44px;height:44px;font-size:17px}
+.treepage .grandpair .node>.inner strong{font-size:clamp(17px,1.35vw,22px);overflow-wrap:anywhere;line-height:1.16}
+.treepage .grandpair .node>svg{display:none}
+.treepage .grandpair .node:nth-child(-n+2):after{width:calc(50% + 4px);height:27px;border-left:3px solid #96ad93;border-bottom:3px solid #96ad93;border-bottom-left-radius:18px;box-sizing:border-box}
+.treepage .grandpair .node:nth-child(2):after{right:50%;left:auto;transform:scaleX(-1)}
+.treepage{grid-template-columns:repeat(2,minmax(0,1fr))}
+.treepage .node{min-width:0}
+.treepage .node .inner,.recordtree .inner{min-width:0}
+.treepage .node .inner strong,.recordtree .inner strong{overflow-wrap:anywhere;text-wrap:pretty}
+.uncle{margin:8px 0 16px}
+.uncle .row{width:100%;border-radius:24px}
+.recordtree{background:#f4efe4;border-radius:28px;display:grid;gap:40px 5%;grid-template-columns:repeat(2,minmax(0,1fr));padding:24px;margin:12px 0}
+.recordtree .node{position:relative;min-width:0;padding:20px;gap:14px;text-align:left;border-radius:22px;background:#fffcf6}
+.recordtree .node:hover{background:#fff;box-shadow:0 2px 0 #e7d4be}
+.recordtree .node .inner strong{font-size:clamp(18px,1.4vw,23px)}
+.recordtree .node:nth-child(-n+2):after{position:absolute;content:"";top:100%;left:50%;width:56%;height:21px;border-left:3px solid #b6a48b;border-bottom:3px solid #b6a48b;border-bottom-left-radius:18px;box-sizing:border-box}
+.recordtree .node:nth-child(2):after{left:auto;right:50%;transform:scaleX(-1)}
+.recordtree .node:last-child{justify-self:center;grid-column:span 2;width:min(78%,460px)}
+.recordtree .node:last-child:before{content:"";position:absolute;bottom:100%;height:21px;left:50%;border-left:3px solid #b6a48b}
+.houses{margin:24px 0;display:grid;gap:5px}
+.house{background:#eef1e6;border-radius:12px}
+.house:first-child{border-radius:26px 26px 12px 12px}
+.house:last-child{border-radius:12px 12px 26px 26px}
+.house summary{cursor:pointer;display:flex;align-items:center;font-size:18px;font-weight:580;gap:12px;min-height:64px;padding:14px 22px;list-style:none;border-radius:inherit;scroll-margin-block:110px}
+.house summary:hover{background:#e5ebd9}
+.house summary::-webkit-details-marker{display:none}
+.house .cnt{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:#486146}
+.house summary svg{width:20px;flex-shrink:0;transform:rotate(90deg);transition:transform .2s ease-out}
+.house[open] summary svg{transform:rotate(-90deg)}
+.house[open]{border-radius:26px}
+.house .grid{padding:0 10px 10px}
+.house summary:focus-visible{outline:3px solid #3c6b45;outline-offset:3px}
+.house button,.treepage button,.recordtree button{scroll-margin-block:110px}
+@media(max-width:1080px){
+.treepage .grandpair .node{padding:12px;gap:8px}
+.treepage .grandpair .node .inner strong{font-size:16px}
+.recordtree .node>svg{display:none}
+}
+@media(max-width:820px){
+.grandpair{grid-template-columns:1fr}
+.treepage .grandpair .node{padding:14px;min-height:0;flex-direction:row;align-items:center}
+.treepage .grandpair .node:nth-child(-n+2):after{display:none}
+.grandpair:after{top:100%;height:54px}
+.recordtree .node{padding:16px;flex-direction:column;align-items:flex-start;gap:10px}
+.recordtree .node:last-child{align-items:center;text-align:center}
+}
+@media(max-width:640px){
+.treepage .grandpair .node .avatar{display:none}
+.treepage .grandpair .node{padding:12px 10px}
+.treepage .grandpair .node .inner strong,.recordtree .node .inner strong{font-size:clamp(14px,3.8vw,17px)}
+.treepage .grandpair .node .inner small{font-size:12px;line-height:1.2}
+.treepage .node{justify-content:center}
+.recordtree{padding:12px 10px;border-radius:24px}
+.recordtree .node{padding:12px 10px;border-radius:18px}
+.recordtree .node .avatar{height:38px;width:38px;font-size:15px}
+.recordtree .node .inner small{font-size:12px}
+.house summary{padding:12px 16px;font-size:16px;min-height:58px}
+.grandpair:after{height:40px}
+}
+@media print{.house>.grid{display:grid!important}}
+@media(max-width:820px){.grandpair{background:#e2e9da;padding:5px;border-radius:22px;gap:4px}.treepage .grandpair .node{justify-content:flex-start;border-radius:17px}.grandpair .inner{flex:1;text-align:left}}
+.uncle .row{scroll-margin-block:110px}.uncle .grid{margin:0}.uncle .row:hover{background:#e4ecda}.recordtree .node:active{transform:none}
 </style>
 </head><body>
 <div id="gate" hidden><div class="wrap"><div class="logo"><svg aria-hidden="true" viewBox="0 0 42 46" xmlns="http://www.w3.org/2000/svg"><path d="M21 43V23m0 16L10 28m11 10 11-11" fill="none" stroke="#326343" stroke-width="3.3" stroke-linecap="round"/><path d="M21 0Q5 13 21 24Q37 13 21 0" fill="#36694d"/><path d="M1 12Q-2 30 18.5 31Q21 14 1 12" fill="#709840"/><path d="M41 12Q44 30 23.5 31Q21 14 41 12" fill="#e69a36"/><path d="M6 34Q8 45 19 43Q19 33 6 34" fill="#d87e36"/><path d="M36 34Q34 45 23 43Q23 33 36 34" fill="#47754a"/></svg>Родословная</div><div class="cover login"><div class="sky"><img class="river" src="river.webp" alt=""></div>
@@ -96,7 +161,7 @@ const people=(pp,grid=false)=>list(pp.map(personRow),grid);
 const group=(label,content)=>`<h3 class="group">${label}</h3>${content}`;
 const fields=(t,p='Поиск по именам, местам и документам')=>`<label class="field">${ic('search')}<input type="search" id="${t}" placeholder="${p}" aria-label="${p}" autocomplete="off"></label>`;
 const chips=(data,value,act)=>`<div class="chips">${Object.entries(data).map(([k,label])=>`<button class="chip" data-${act}="${esc(k)}" aria-pressed="${k===value}">${esc(label)}</button>`).join('')}</div>`;
-const art={tf:['t94',71],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
+const art={tf:['tvoice',27],pair:['roman11',18],gkids:['kv09',55],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
 function cards(ts){return '<div class="stories">'+ts.map(t=>{
  let [id,y]=art[t.id]||['',0],s=S[id];let preview=s?.scan?`<img alt="" data-thumb="${id}" style="object-position:50% ${y}%">`:sky;
  return `<button class="story" data-open="t/${t.id}"><span class="preview">${preview}<span class="go">${ic('open')}</span></span><span class="copy"><span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><span class="big" style="font-size:clamp(23px,1.93vw,30px)">${t.title}</span><span>${t.intro}</span></span></button>`
@@ -105,19 +170,29 @@ function home(){
  return `<section class="cover"><div class="sky">${sky}</div><div class="intro"><div class="badge">${ic('pin')}${D.place}</div><h1>${D.a}<br>и ${D.z}</h1>${action('Открыть древо','data-go="tree"','tree','primary')}</div></section>`
  +heading('Ветви семьи',jump('Все люди','people'))+`<div class="branches">${['a','z'].map(b=>`<button class="branch ${b}" data-branch="${b}"><span class="sprig">${sprig}</span><span class="label">${side[b]}</span><span class="big">${D[b]}</span><span class="go">${ic('right')}</span></button>`).join('')}</div>`
  +heading('Семейные истории',jump('Все истории','stories'))+cards(D.T.slice(0,3))
- +heading('Документы вблизи',jump('Весь архив','archive'))+list(['m62','vl','t94','ivan','photo05','ninap'].map(id=>srcRow(S[id])),true)
+ +heading('Документы вблизи',jump('Весь архив','archive'))+list(['mother04','ob2','tvoice','tcand','ivan75','g60','vc71','m62'].map(id=>srcRow(S[id])),true)
 }
 function tree(){
- let pp=['v','gran','dad','mom','ilya'].map(k=>P[k]);
+ const node=k=>{const p=P[k];return `<button class="node ${p.side}" data-open="p/${p.id}">${av(p)}<span class="inner"><small>${p.role}</small><strong>${p.name}</strong></span>${ic('chev')}</button>`};
+ const roster=keys=>people(keys.map(k=>P[k]),true);
+ const cluster=([label,ids])=>`<details class="house"><summary><span>${esc(label)}</span><span class="cnt">${ids.length}</span>${ic('chev')}</summary>${roster(ids)}</details>`;
  return title('Семейное древо','Три поколения по рассказу семьи. Выберите имя, чтобы открыть рассказ и посмотреть документы.')+
- `<div class="treepage">${pp.map(p=>`<button class="node ${p.side}" data-open="p/${p.id}">${av(p)}<span class="inner"><small>${p.role}</small><strong>${p.name}</strong></span>${ic('chev')}</button>`).join('')}</div>`
- +`<p class="note">${D.treeNote}</p>`+heading('Родные по матери')+`<p class="small" style="margin-bottom:16px">Семья узнала этих людей в документах. Их точное родство ещё предстоит выяснить.</p>`+people([P.m,P.i],true)+heading('Родные из интервью 1994 года')+'<p class="note" style="margin-bottom:16px">В разговоре с журналисткой героиня рассказала о сыне, брате и двух внуках. Их точное место в основном древе пока неизвестно.</p>'+people([P.t,P.sh,P.bro,P.yu,P.na],true)+heading('Другие семьи в документах')+
- `<p class="note">В этих семьях источники прямо называют родственников. Связь с основным древом пока неизвестна.</p>`+
- D.groups.map(([label,ids])=>group(label,people(ids.map(id=>P[id]),true))).join('')
+ `<div class="treepage">${node('v')}<div class="grandpair">${node('gran')}${node('gd')}</div>${node('dad')}${node('mom')}${node('ilya')}</div>` 
+ +`<div class="uncle">${list([row(P.unc.name,'Брат мамы','data-open="p/unc"',av(P.unc)),row(P.ge.name,'Родство по матери подтверждено семьёй','data-open="p/ge"',av(P.ge))],true)}</div>`
+ +`<p class="note">${D.treeNote}</p>`
+ +heading('Родители и близкие')+list([storyRow(T.pair),storyRow(T.gkids)],true)
+ +`<div class="recordtree" aria-label="Родители и сын по публикациям в прессе" role="group">${node('gmom')}${node('ifather')}${node('ge')}</div>`
+ +list([srcRow(S.mother04),srcRow(S.ob2)],true)
+ +group('Брат, дети и внуки',roster(['se','zr','rom','max09p','olg','vladik','vika','alex94','son94']))
+ +heading('Родные из Форпоста')+`<p class="small" style="margin-bottom:16px">Семья узнала их по архивным материалам. В карточках можно сравнить совпадающие имена и увидеть, какие связи ещё предстоит проверить.</p>`
+ +roster(['m','i','t','sh','bro','yu','na'])
+ +heading('Другие семьи и упоминания')+
+ `<p class="note">По семейному преданию, у всех носителей фамилии общие корни. В этих записях пока не установлена связь с основным древом.</p>`+
+ '<div class="houses">'+D.groups.map(cluster).join('')+'</div>'
 }
 function directory(){
  const f={family:'Наша семья',a:'По отцу',z:'По матери',leads:'Другие записи',all:'Все записи'};
- return title('Люди','Здесь собраны люди, которых узнала семья, и их близкие из интервью. Отдельно приведены однофамильцы и их родные.')+fields('peopleSearch','Искать по имени, месту или занятию')+chips(f,filter,'filter')+'<div id="persons"></div>'
+ return title('Люди','Выберите ветвь или найдите человека по имени. Метка в карточке показывает, кем он приходится родным и откуда о нём известно.')+fields('peopleSearch','Искать по имени, месту или занятию')+chips(f,filter,'filter')+'<div id="persons"></div>'
 }
 function norm(s){return String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim()}
 function match(q,values){const line=norm(values.join(' '));return norm(q).split(' ').every(w=>line.includes(w))}
@@ -125,15 +200,15 @@ const findP=(q)=>D.P.filter(p=>match(q,[p.name,p.place,p.role,p.bio,p.years]));
 function fillPeople(q=''){
  let pp=findP(q),sel=pp.filter(p=>filter==='all'||(filter==='family'?p.family:filter==='leads'?!p.family:p.side===filter));
  if(q && !sel.length&&pp.length){$('#persons').innerHTML=empty('В этом разделе совпадений нет.')+group('В других разделах',people(pp,true));return}
- let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','m','i','t'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
+ let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','gd','unc','ge','se','gmom','ifather','m','i','t'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
  $('#persons').innerHTML=(kin.length?people(kin,true):'')+ (others.length?group('Связь с основным древом не установлена',people(others,true)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.')
 }
-function stories(){return title('Истории','Газетные очерки, наградные листы и воспоминания. У каждой истории есть ссылки на документы.')+cards(D.T.slice(0,4))+heading('По следам однофамильцев')+cards(D.T.slice(4,7))+heading('Места и воспоминания')+cards(D.T.slice(7))}
+function stories(){return title('Истории','Газетные очерки, наградные листы и воспоминания. У каждой истории есть ссылки на документы.')+cards(D.T.slice(0,6))+heading('По следам однофамильцев')+cards(D.T.slice(6,9))+heading('Места и воспоминания')+cards(D.T.slice(9))}
 function archive(){
  let sub=chips({docs:'Источники · '+D.S.length,books:'Описи дел · '+D.books.length,letters:'Запросы в архив',files:'Выгрузки'},section,'section');
  let body='';
  if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
- if(section==='books')body=`<p class="note">Карточки районных архивов. В них указаны шифр и объём каждого дела. Сами записи о жильцах и сотрудниках предстоит получить в архиве.</p>`+group('Место или предприятие',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+list(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
+ if(section==='books')body=`<p class="note">Карточки районных и областных архивов. Ссылки открывают сайт соответствующего архива. В них указаны шифр и объём каждого дела. Сами записи о жильцах и сотрудниках предстоит получить в архиве.</p>`+group('Место или учреждение',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+list(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
  if(section==='letters')body=`<p class="note">Для начала сравните книги двух сёл до и после переезда в 1952 году. Перед обращением впишите данные заявителя. Ничего не отправлено.</p>`+group('Черновики обращений',list(D.letters.map(([a,b],n)=>row(a,b,'data-open="l/'+n+'"','send'))));
  if(section==='files')body=downloads();
  return title('Архив','Первоисточники, описи и материалы для продолжения поиска.')+sub+body
@@ -161,21 +236,21 @@ function render(v='home',reset=true){
 function personPage(p){
  const rels=D.R.filter(r=>r.a===p.id||r.b===p.id).map(r=>{
   let forward=r.a===p.id,o=P[forward?r.b:r.a],f=o.gender==='F';
-  let name=r.how==='grandparent-of'?(forward?(f?'Внучка':'Внук'):'Бабушка'):r.how==='parent-of'?(forward?(f?'Дочь':'Сын'):(f?'Мать':'Отец')):r.how==='spouse-of'?(f?'Жена':'Муж'):(f?'Сестра':'Брат');
+  let name=r.how==='relative-of'?'Родство по матери':r.how==='mother-in-law-of'?(forward?'Зять':'Тёща'):r.how==='grandparent-of'?(forward?(f?'Внучка':'Внук'):(f?'Бабушка':'Дедушка')):r.how==='parent-of'?(forward?(f?'Дочь':'Сын'):(f?'Мать':'Отец')):r.how==='spouse-of'?(f?'Жена':'Муж'):(f?'Сестра':'Брат');
   return row(o.name,name+' · '+r.why,'data-open="p/'+o.id+'"',av(o))
  });
  const texts=D.T.filter(t=>t.who.includes(p.id));
- const compare=p.id==='gran'?P.m:p.id==='m'?P.gran:null;
+ const compare=({gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
  return av(p,'large')+`<span class="tag">${p.family?p.role:'Вне основного древа · '+p.role}</span><h2>${p.name}</h2><p class="introline">${p.bio}</p>`+
  (p.place||p.years?`<p class="tag" style="margin-top:16px">${ic(p.place?'pin':'calendar')}${strip([p.place,p.years])}</p>`:'')+
  (rels.length?group('Семейные связи',list(rels)):'')+
- (compare?group('Для сравнения',people([compare])):'')+
+ (compare?group('Для сравнения',people(compare.map(id=>P[id]))):'')+
  (texts.length?group('Истории',list(texts.map(storyRow))):'')+
  group('Источники',list(p.refs.map(id=>srcRow(S[id]))))
 }
 function sourcePage(s){
  const peers=D.P.filter(p=>p.refs.includes(s.id));
- const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):''):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
+ const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):['tvoice','roman11'].includes(s.id)?action('Портрет','data-do="portrait"','','pill'):''):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
  return `<span class="tag">${ic('calendar')}${strip([s.date,s.kind])}</span><h2>${s.title}</h2><p class="introline">${s.desc}</p><p class="small">${s.ref}</p>`+viewer+
  (s.url?`<div class="inline">${external(s.url,s.kind==='Описи'?'Открыть опись':'Открыть источник')}${s.scan?action('Сохранить лист','data-do="scan"','download','text'):''}</div>`:'')+
  (peers.length?group('Связанные записи',people(peers)):'')
@@ -189,7 +264,7 @@ function letterPage(n){
 }
 function searchPage(q=''){
  let out=$('.result');
- if(!norm(q)){out.innerHTML=group('Семья',people([P.gran,P.v,P.m,P.i,P.t]));return}
+ if(!norm(q)){out.innerHTML=group('Семья',people([P.gran,P.gd,P.unc,P.v,P.m,P.i,P.t,P.ge,P.se]));return}
  let pp=findP(q),ss=D.S.filter(s=>match(q,[s.title,s.ref,s.desc,s.date])),tt=D.T.filter(t=>match(q,[t.intro,t.title,...t.body])),bb=D.books.filter(x=>match(q,x.slice(0,5)));
  out.innerHTML=(pp.length?group('Люди · '+pp.length,people(pp)):'')+(tt.length?group('Истории · '+tt.length,list(tt.map(storyRow))):'')+(ss.length?group('Источники · '+ss.length,list(ss.map(srcRow))):'')+(bb.length?group('Дела · '+bb.length,list(bb.map(([b,r,d,n,l,url])=>row(r+' · '+d,n,'','archive',url)))):'')||empty('По этому запросу ничего не нашлось. Попробуйте часть слова.')
 }
@@ -259,6 +334,7 @@ document.addEventListener('click',async e=>{
   case 'bookmark':fav=fav.includes(cur)?fav.filter(x=>x!==cur):[cur,...fav];try{localStorage.setItem('family-library-v1',JSON.stringify(fav))}catch{}updateBookmark();break;
   case 'target':target();break;
   case 'grand':{let s=S[id],box=s.box;s.box=[78,64,18.5,17];let mark=$('.mark');if(mark)mark.style.cssText='left:78%;top:64%;width:18.5%;height:17%';target();s.box=box;break}
+  case 'portrait':{let s=S[id],box=s.box;s.box=id==='tvoice'?[60.1,20.6,17.7,17.3]:[34,10.6,25.4,28.2];target();s.box=box;break}
   case 'out':setZoom(zoom/1.5);break;
   case 'in':setZoom(zoom*1.5);break;
   case 'fit':{let vp=$('.viewport'),fr=$('.frame');if(!vp||!fr.querySelector('img'))break;let r=fr.clientWidth/fr.clientHeight;zoom=Math.min(1,window.innerHeight*.58*r/vp.clientWidth);fr.style.width=(100*zoom)+'%';$('.toolnum').textContent=Math.round(100*zoom)+'%';vp.scrollTo(0,0);break}
