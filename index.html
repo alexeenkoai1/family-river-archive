@@ -105,13 +105,13 @@ function home(){
  return `<section class="cover"><div class="sky">${sky}</div><div class="intro"><div class="badge">${ic('pin')}${D.place}</div><h1>${D.a}<br>и ${D.z}</h1>${action('Открыть древо','data-go="tree"','tree','primary')}</div></section>`
  +heading('Ветви семьи',jump('Все люди','people'))+`<div class="branches">${['a','z'].map(b=>`<button class="branch ${b}" data-branch="${b}"><span class="sprig">${sprig}</span><span class="label">${side[b]}</span><span class="big">${D[b]}</span><span class="go">${ic('right')}</span></button>`).join('')}</div>`
  +heading('Семейные истории',jump('Все истории','stories'))+cards(D.T.slice(0,3))
- +heading('Документы вблизи',jump('Весь архив','archive'))+list(['t94','vl','m62','ivan','photo05','ninap'].map(id=>srcRow(S[id])),true)
+ +heading('Документы вблизи',jump('Весь архив','archive'))+list(['m62','vl','t94','ivan','photo05','ninap'].map(id=>srcRow(S[id])),true)
 }
 function tree(){
  let pp=['v','gran','dad','mom','ilya'].map(k=>P[k]);
  return title('Семейное древо','Три поколения по рассказу семьи. Выберите имя, чтобы открыть рассказ и посмотреть документы.')+
  `<div class="treepage">${pp.map(p=>`<button class="node ${p.side}" data-open="p/${p.id}">${av(p)}<span class="inner"><small>${p.role}</small><strong>${p.name}</strong></span>${ic('chev')}</button>`).join('')}</div>`
- +`<p class="note">${D.treeNote}</p>`+heading('Родные по матери')+`<p class="small" style="margin-bottom:16px">Семья узнала обоих. Их точное место в древе ещё предстоит выяснить.</p>`+people([P.i,P.m],true)+heading('Из интервью 1994 года')+'<p class="note" style="margin-bottom:16px">В разговоре с журналисткой героиня рассказала о сыне, брате и двух внуках. Их точное место в основном древе пока неизвестно.</p>'+people([P.t,P.sh,P.bro,P.yu,P.na],true)+heading('Другие семьи в документах')+
+ +`<p class="note">${D.treeNote}</p>`+heading('Родные по матери')+`<p class="small" style="margin-bottom:16px">Семья узнала этих людей в документах. Их точное родство ещё предстоит выяснить.</p>`+people([P.m,P.i],true)+heading('Родные из интервью 1994 года')+'<p class="note" style="margin-bottom:16px">В разговоре с журналисткой героиня рассказала о сыне, брате и двух внуках. Их точное место в основном древе пока неизвестно.</p>'+people([P.t,P.sh,P.bro,P.yu,P.na],true)+heading('Другие семьи в документах')+
  `<p class="note">В этих семьях источники прямо называют родственников. Связь с основным древом пока неизвестна.</p>`+
  D.groups.map(([label,ids])=>group(label,people(ids.map(id=>P[id]),true))).join('')
 }
@@ -125,7 +125,7 @@ const findP=(q)=>D.P.filter(p=>match(q,[p.name,p.place,p.role,p.bio,p.years]));
 function fillPeople(q=''){
  let pp=findP(q),sel=pp.filter(p=>filter==='all'||(filter==='family'?p.family:filter==='leads'?!p.family:p.side===filter));
  if(q && !sel.length&&pp.length){$('#persons').innerHTML=empty('В этом разделе совпадений нет.')+group('В других разделах',people(pp,true));return}
- let kin=sel.filter(p=>p.family),others=sel.filter(p=>!p.family);
+ let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','m','i','t'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
  $('#persons').innerHTML=(kin.length?people(kin,true):'')+ (others.length?group('Связь с основным древом не установлена',people(others,true)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.')
 }
 function stories(){return title('Истории','Газетные очерки, наградные листы и воспоминания. У каждой истории есть ссылки на документы.')+cards(D.T.slice(0,4))+heading('По следам однофамильцев')+cards(D.T.slice(4,7))+heading('Места и воспоминания')+cards(D.T.slice(7))}
@@ -165,9 +165,11 @@ function personPage(p){
   return row(o.name,name+' · '+r.why,'data-open="p/'+o.id+'"',av(o))
  });
  const texts=D.T.filter(t=>t.who.includes(p.id));
+ const compare=p.id==='gran'?P.m:p.id==='m'?P.gran:null;
  return av(p,'large')+`<span class="tag">${p.family?p.role:'Вне основного древа · '+p.role}</span><h2>${p.name}</h2><p class="introline">${p.bio}</p>`+
  (p.place||p.years?`<p class="tag" style="margin-top:16px">${ic(p.place?'pin':'calendar')}${strip([p.place,p.years])}</p>`:'')+
  (rels.length?group('Семейные связи',list(rels)):'')+
+ (compare?group('Для сравнения',people([compare])):'')+
  (texts.length?group('Истории',list(texts.map(storyRow))):'')+
  group('Источники',list(p.refs.map(id=>srcRow(S[id]))))
 }
@@ -187,7 +189,7 @@ function letterPage(n){
 }
 function searchPage(q=''){
  let out=$('.result');
- if(!norm(q)){out.innerHTML=group('Часто открывают',people([P.t,P.v,P.m,P.i]));return}
+ if(!norm(q)){out.innerHTML=group('Семья',people([P.gran,P.v,P.m,P.i,P.t]));return}
  let pp=findP(q),ss=D.S.filter(s=>match(q,[s.title,s.ref,s.desc,s.date])),tt=D.T.filter(t=>match(q,[t.intro,t.title,...t.body])),bb=D.books.filter(x=>match(q,x.slice(0,5)));
  out.innerHTML=(pp.length?group('Люди · '+pp.length,people(pp)):'')+(tt.length?group('Истории · '+tt.length,list(tt.map(storyRow))):'')+(ss.length?group('Источники · '+ss.length,list(ss.map(srcRow))):'')+(bb.length?group('Дела · '+bb.length,list(bb.map(([b,r,d,n,l,url])=>row(r+' · '+d,n,'','archive',url)))):'')||empty('По этому запросу ничего не нашлось. Попробуйте часть слова.')
 }
