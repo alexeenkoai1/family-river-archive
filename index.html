@@ -91,6 +91,311 @@ dialog{background:var(--page);color:var(--ink);border:0;outline:0;padding:0;bord
 .presslead+.inline{margin:16px 0;flex-wrap:wrap}
 @media(max-width:740px){.presslead{display:grid;gap:16px;border-radius:26px 26px 8px 26px}.presslead h2{font-size:29px}#press-year{min-width:0}.presslead+.inline{gap:4px}.presslead+.inline button{font-size:15px}}
 
+
+/* Reading edition. Print and access screens keep their own cover. */
+#main .cover{min-height:290px;aspect-ratio:3.96}
+#main .intro{padding-left:4%;padding-block:22px}
+#main .intro h1{font-size:clamp(47px,4.14vw,66px);margin:14px 0 23px;line-height:1.02}
+#main .cover .river{object-position:50% 56%}
+.entry,.quickfind,.presslinks,.albumtext small,.albumtext span,.shot>span:last-child,.switch,.profile,.annals button{display:flex;align-items:center}
+.entry{gap:9px;flex-wrap:wrap}
+.entry .primary,.quickfind{min-height:50px;padding:0 20px;gap:8px;font-size:16px;justify-content:center;border-radius:28px}
+.quickfind{color:var(--pine);background:#fffaf0eb;font-weight:560}
+.quickfind svg,.albumtext svg,.shot svg,.annals button svg{width:21px;height:21px;flex:none}
+.quickfind:hover{background:#fff}
+#main .branches,.album{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#main .branch{min-height:118px;padding:18px 5.2%;border-radius:26px;gap:4px}
+#main .branch .label{font-size:15px;line-height:1.1;margin:0}
+#main .branch .big{font-size:clamp(29px,2.7vw,41px);margin:0;line-height:1.12}
+#main .branch .sprig{right:11%;width:32%;height:100%;top:0}
+#main .branch .sprig img{bottom:-30%}
+#main .branch .go{position:absolute;inset:auto 4% auto auto;margin:0;width:46px;height:46px;align-self:flex-end}
+#main .branch .go svg{height:23px;width:23px}
+#main .sectiontop{margin:34px 0 14px}
+#main .sectiontop h2{letter-spacing:-.043em;font-size:clamp(28px,2.45vw,39px)}
+.album{margin-top:0}
+.albumcard{display:grid;grid-template-columns:34% 1fr;min-width:0;background:#f0f2e9;border-radius:28px;overflow:hidden}
+.albumcard:nth-child(2){background:#f4eee3}
+.albumcard button:focus-visible{outline-offset:-5px}
+.shot{position:relative;overflow:hidden;border-radius:26px 8px 8px 26px;background:#d3d4c8;min-height:200px}
+.cut{display:block;position:relative;overflow:hidden;isolation:isolate;color:#37463d}
+.cut img,.preview .cut img{max-width:none;position:absolute;left:50%;top:50%;height:auto;object-fit:initial;filter:grayscale(.88) sepia(.17);transition:none}
+.cut.albumface,.cut.band{position:absolute;inset:0;transition:scale .42s var(--ease)}
+.shot>span:last-child{gap:6px;position:absolute;bottom:11px;left:12px;background:#1a2823d9;color:#fff;padding:6px 11px;font-size:13px;border-radius:40px;font-variant-numeric:tabular-nums}
+.shot svg,.albumtext small svg{width:17px;height:17px}
+.albumtext{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:12px;padding:21px clamp(19px,2vw,33px);text-align:left;overflow-wrap:anywhere;min-width:0}
+.albumtext small{gap:4px;color:#45594f;font-size:15px;font-weight:500;line-height:1.3}
+.albumtext strong{font-size:clamp(26px,2.08vw,32px);font-weight:550;letter-spacing:-.038em;line-height:1.1;text-wrap:balance;max-width:15ch}
+.albumtext span{font-size:15px;font-weight:550;color:var(--pine);gap:8px;margin-top:3px}
+.albumtext span svg{transition:transform .28s var(--ease)}
+.story .copy{gap:9px;padding:20px 23px 24px}
+.story .copy>span:last-child{margin-top:auto;color:#53665c;font-size:15px}
+.page{padding:10px 0 23px}
+.page p{font-size:17px;margin-top:8px}
+.page h1{font-size:clamp(36px,3.8vw,54px)}
+.presslinks{flex-wrap:wrap;gap:6px}
+.found{color:var(--muted);font-size:15px;margin-bottom:12px}
+.more{margin:16px auto;display:flex}
+.portions{margin-bottom:20px}
+.portions .grid,.portions .list{margin-bottom:0}
+.switch{background:#eaeee3;border-radius:28px;padding:4px;gap:3px;margin:19px 0 18px}
+.switch button{font-weight:540;border-radius:30px;font-size:16px;flex:1;min-height:44px;padding:9px 5px}
+.switch button:hover{background:#d9e8d0}
+.switch button[aria-pressed=true]{background:var(--pine);color:#fff}
+.profile{gap:22px;margin-top:5px}
+.sheet .profile h2{font-size:clamp(29px,2.6vw,39px);line-height:1.08;letter-spacing:-.04em;margin:5px 0;text-wrap:balance}
+.sheet .profile p{font-size:15px;color:var(--muted);margin:7px 0 0}
+.profile .avatar.large{width:108px;height:116px;margin:0;border-radius:36px 36px 36px 12px;font-size:31px}
+.profile>button{flex:none;border-radius:30px}
+.panel{animation:appear .24s var(--ease)}
+@keyframes appear{from{opacity:.5;translate:0 4px}to{opacity:1;translate:0 0}}
+.annals{display:grid;gap:0;margin:0 0 15px}
+.annals button{display:grid;grid-template-columns:72px 1fr 22px;gap:14px;min-height:62px;padding:12px 12px;text-align:left;border-bottom:1px solid var(--line);line-height:1.4;letter-spacing:-.01em;font-size:17px}
+.annals button:last-child{border-bottom:0}
+.annals b{font-size:15px;color:var(--pine);font-weight:590;font-variant-numeric:tabular-nums}
+.annals svg{color:#51665a}
+.annals button:hover{background:#edf2e8;border-radius:13px}
+.sheet h2{font-size:clamp(29px,2.8vw,39px);line-height:1.1;letter-spacing:-.038em;margin:9px 0 12px}
+.sheet .introline{font-size:18px;line-height:1.45;color:#41554b;max-width:60ch}
+.sheet .small{margin:7px 0 14px;line-height:1.45}
+.sheet .group{font-size:23px;margin:24px 0 12px}
+.sheet .avatar.cut,.sheet .profile .cut,.treepage .avatar.cut{display:block}
+.sheet .row .avatar.cut,.row .avatar.cut{border-radius:50%}
+.sheet .house{background:#edf1e8}
+.sheet .house[open]{background:#e7efdf}
+.sheet .house[open] .row{background:#fbfcf8}
+.sheet .house[open] .row:hover{background:#f3f6eb}
+.sheet .house{border-radius:14px}
+.sheet .house:first-child{border-top-left-radius:25px;border-top-right-radius:25px}
+.sheet .house:last-child{border-bottom-left-radius:25px;border-bottom-right-radius:25px}
+.sheet .house[open]{border-radius:25px}
+.house>.foldbody{padding:0 20px 15px}
+.house .foldbody .grid{padding:0}
+.sheet .house .row{margin-bottom:4px}
+.house .foldbody>:last-child,.sheet .house .foldbody p:last-child{margin-bottom:0}
+.house .foldbody p,.reading p,.method .foldbody p{max-width:65ch;line-height:1.53;letter-spacing:0;font-size:17px;margin:0 0 12px}
+.house .foldbody p{color:#2e473a}
+.house .foldbody :is(.grid,.list){margin-top:6px}
+.sheet .house summary{font-size:18px;font-weight:560;letter-spacing:-.012em;min-height:60px;line-height:1.25}
+.sheet .house summary>span:first-child{display:flex;gap:13px;align-items:baseline}
+.part summary em{font-size:14px;color:#526853;font-style:normal;font-weight:540;font-variant-numeric:tabular-nums}
+.sheet .chapter{gap:5px;margin:21px 0}
+.chapter .evidence{margin-top:14px}
+.chapter .evidence .row{padding-block:12px}
+.sheet .caption,.sheet .bio{margin:12px 0}
+.sheet .caption summary,.sheet .bio summary{font-size:16px;min-height:48px;padding-block:10px}
+.sheet .basis{margin-top:14px}
+.sheet .basis p{font-size:16px;margin-top:5px}
+.sheet .panel>.group:first-child{margin-top:0}
+.sheet .reading{margin:15px 0}
+.aux{margin-top:24px}
+.sheet .aux .house{background:#f4eddd}
+.toolbar{margin-top:16px}
+@media(min-width:1060px){html{scrollbar-gutter:stable}}
+.sheet .house summary .cnt{min-height:0;margin-block:0;padding:0}
+.sheet .house summary{padding-block:14px}
+.sheet .caption summary,.sheet .bio summary{padding-block:10px}
+.comparison{padding:10px 0}
+.comparison .list{margin-bottom:0}
+.comparison .row{background:#fffcf6}
+.house .grid:has(.comparison){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.comparison>b{font-weight:550;display:block;padding:0 10px 9px}
+@media(max-width:980px){.house .grid:has(.comparison){grid-template-columns:1fr}}
+@media(max-width:870px){
+ #main .intro .badge{max-width:100%;width:auto}
+ #main .entry{width:max-content;max-width:100%;flex-wrap:nowrap}
+ #main .entry button{white-space:nowrap;min-width:0}
+ #main .branch .go{color:inherit}
+}
+@media(min-width:641px) and (max-width:870px){
+ #main .intro{width:100%}#main .badge{white-space:nowrap}
+}
+ #main .entry svg{flex-shrink:0}
+@media(hover:hover){
+ .albumcard:hover .albumface,.story:hover .band{scale:1.045}
+ .albumtext:hover span svg{transform:translateX(4px)}
+ .albumtext:hover{background:#2748260a}
+}
+@media(max-width:1060px){
+ #main .intro h1{font-size:4.85vw}
+ .entry .primary,.quickfind{padding:0 15px;min-height:46px;font-size:15px}
+ #main .branch{min-height:108px}#main .branch .sprig{right:12%;width:34%}
+ #main .branch .sprig img{bottom:-10%}
+ .albumtext{padding:18px;gap:9px}.albumtext strong{font-size:24px}.shot{min-height:180px}
+ .shot>span:last-child{font-size:12px;left:6px;padding:5px 9px}.shot svg{display:none}
+}
+@media(max-width:870px){
+ #main .cover{aspect-ratio:auto;min-height:260px}
+ #main .intro h1{font-size:5.1vw}
+ .entry{gap:6px}.entry .primary,.quickfind{font-size:14px;gap:6px;padding:0 12px}
+ #main .branch .go{width:39px;height:39px}#main .branch .big{font-size:26px}
+ #main .branch .sprig{right:12%;width:32%}
+ #main .branch .sprig img{bottom:0}
+ .albumtext{padding:13px}.albumtext strong{font-size:21px}.albumtext small,.albumtext span{font-size:14px}
+ .albumtext small{align-items:flex-start}.shot{min-height:160px}.albumcard{grid-template-columns:36% 1fr}
+ .presslinks .text{min-height:44px}
+}
+@media(max-width:640px){
+ #main .intro{padding:22px 18px 39vw}
+ #main .intro h1{font-size:clamp(34px,9vw,49px);line-height:1.02;margin:11px 0 17px}
+ #main .cover .river{object-position:94% bottom}
+ #main .cover .sky{aspect-ratio:1.95}
+ #main .intro .badge{font-size:12px;gap:4px}
+ .entry .primary,.entry .quickfind{padding:0 10px;min-height:45px;font-size:14px;gap:6px}
+ .entry svg{width:18px;height:18px}
+ #main .sections{margin-top:16px}
+ #main .branches{gap:9px;margin-top:10px}
+ #main .branch{padding:15px 13px;min-height:92px;border-radius:22px;justify-content:flex-start;gap:7px}
+ #main .branch .go{position:absolute;top:7px;right:9px;width:29px;height:29px;background:transparent}
+ #main .branch .go svg{height:19px;width:19px}
+ #main .branch .sprig{right:-2%;width:48%;top:54%;opacity:.56}
+ #main .branch .sprig img{bottom:18%}
+ #main .branch .big{font-size:clamp(20px,5.8vw,30px);letter-spacing:-.04em}
+ #main .branch .label{font-size:13px}
+ #main .sectiontop{margin:24px 0 12px;align-items:center}
+ #main .sectiontop h2{font-size:clamp(23px,6.1vw,30px)}
+ #main .sectiontop .text{padding:5px 0 5px 7px;font-size:14px;gap:3px;white-space:nowrap;min-height:44px}
+ #main .sectiontop .text svg{width:18px;height:18px}
+ .album{grid-template-columns:1fr;gap:11px}
+ .albumcard{grid-template-columns:37% 1fr;border-radius:24px}
+ .shot{min-height:158px;border-radius:24px 8px 8px 24px}
+ .albumtext{padding:14px 16px}.albumtext strong{font-size:clamp(22px,6.2vw,27px);max-width:12ch}
+ .albumtext small{font-size:13px}
+ .shot>span:last-child{left:10px;bottom:10px}
+ .page{padding:8px 0 19px}.page h1{font-size:36px}.page p{font-size:16px}
+ .switch{margin:16px 0 13px}.switch button{font-size:14px;min-height:42px}
+ .sheet .profile h2{font-size:clamp(23px,6.5vw,29px);overflow-wrap:anywhere}
+ .profile{gap:13px}
+ .profile .avatar.large{width:74px;height:86px;font-size:23px;border-radius:27px 27px 27px 9px}
+ .sheet .profile p{font-size:14px;line-height:1.3}.profile .tag{font-size:13px}
+ .annals button{font-size:16px;grid-template-columns:57px 1fr 18px;gap:9px;padding:12px 2px}
+ .annals b{font-size:14px}.annals button svg{width:18px;height:18px}
+ .house>.foldbody{padding:0 14px 14px}
+ .sheet .house summary{font-size:16px;min-height:55px;gap:6px}
+ .sheet .house summary>span:first-child{gap:9px}
+ .sheet .house .row{padding:12px;gap:9px}
+ .house .foldbody p,.reading p,.method .foldbody p{font-size:16px;line-height:1.5}
+ .sheet .introline{font-size:16px}
+ .sheet .house .row .avatar.src{display:none}
+ .sheet .chapter .row small{font-size:13px}
+ .sheet .group{font-size:21px;margin:18px 0 11px}
+ .presslinks{gap:4px}
+ #main .chip{font-size:15px;min-height:44px;padding:10px 14px}
+}
+@media(max-width:375px){
+ #main .intro{padding-inline:14px}
+ #main .intro .badge{font-size:11.5px}
+ .entry .primary,.entry .quickfind{font-size:13px;padding:0 10px;gap:5px}
+ .entry svg{width:16px;height:16px}
+ .albumtext{padding:12px}
+ .albumtext strong{font-size:20px}
+ .albumtext small{font-size:12px}
+ #main .sectiontop .text{font-size:13px}
+ #main .sectiontop .text svg{display:none}
+ .switch button{font-size:13px}
+ .profile .avatar.large{width:57px;height:70px}
+ #main .entry .primary,#main .entry .quickfind{font-size:13px;padding:0 9px}
+ #main .branch{padding-inline:10px;min-height:87px}
+ #main .branch .big{font-size:min(6vw,22px)}
+}
+@media(max-width:344px){
+ #main .quickfind svg{display:none}
+ #main .entry .primary,#main .entry .quickfind{font-size:12.5px}
+ #main .intro .badge{font-size:10.8px;white-space:nowrap}
+ #main .badge svg{width:15px}
+ #main .intro h1{font-size:32px}
+}
+@media print{.house>.foldbody{display:block!important}.switch,.more{display:none}}
+/* The short answer and a separate, printable narrative. */
+.summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6%;margin:36px 0 0;padding:0 2px 32px;border-bottom:1px solid var(--line)}
+.summary h2{font-size:clamp(28px,2.45vw,39px);margin:0 0 12px;letter-spacing:-.043em}
+.summary p{margin:8px 0 0;max-width:76ch;font-size:clamp(17px,1.3vw,19px);line-height:1.47;letter-spacing:-.01em}
+.readbuttons{display:grid;justify-items:center;gap:6px;padding-right:2vw}
+.readbuttons .primary,.openstory{min-height:50px;padding:0 20px}
+.openstory{margin:0 0 22px}
+.guide-head{max-width:1000px}
+.guided{display:grid;grid-template-columns:minmax(230px,315px) minmax(0,735px);gap:clamp(28px,6.6vw,114px);align-items:start}
+.guided aside{position:sticky;top:24px;align-self:start;max-height:calc(100dvh - 60px);overflow:auto;border-radius:26px;background:#eef2e6}
+.contents{padding:10px}
+.contents summary,.contents button{display:flex;width:100%;text-align:left;align-items:baseline;line-height:1.25;gap:11px;padding:13px;border-radius:18px}
+.contents summary{cursor:pointer;align-items:center;justify-content:space-between;font-weight:600;list-style:none;font-size:19px}
+.contents summary::-webkit-details-marker{display:none}
+.contents summary svg{width:20px;height:20px;transform:rotate(90deg)}
+.contents[open] summary svg{transform:rotate(-90deg)}
+.contents button{min-height:48px}
+.contents button span{font-size:14px;color:#51665a;font-variant-numeric:tabular-nums}
+.contents button:hover,.contents button[aria-current=location]{background:#d7e9c9}
+.essay{min-width:0;padding:6px 0}
+.nblock{margin:0 0 38px;scroll-margin-top:24px}
+.nblock:focus{outline:none}
+.nblock h2{display:flex;align-items:baseline;font-size:clamp(27px,2.6vw,38px);letter-spacing:-.039em;gap:13px;line-height:1.12;text-wrap:pretty;margin:0 0 17px}
+.nblock h2 span{font-size:.54em;letter-spacing:.015em;font-weight:500;line-height:1.1;color:#786034}
+.nblock>p{max-width:64ch;font-size:clamp(18px,1.36vw,20px);line-height:1.58;margin:0 0 14px;letter-spacing:-.007em}
+.inlineface{float:right;width:clamp(90px,11vw,132px);margin:4px 0 12px 24px}
+.fphoto{aspect-ratio:4/5;border-radius:24px 24px 24px 6px}
+.nblock .house{clear:both;margin:5px 0;border-radius:16px}
+.nblock .house summary{min-height:52px;padding:12px 18px;font-size:16px}
+.nblock .house .row{background:#fffdf6}
+.nblock .house .row:hover{background:#f9f8ef}
+.nblock .row small{line-height:1.35}
+@media(min-width:1040px){
+ .album{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ .albumcard{grid-template-columns:39% minmax(0,1fr)}
+ .albumcard:first-child{background:#f2ecdc}
+ .albumcard:nth-child(2){background:#f5ece5}
+ .albumtext{padding:17px clamp(14px,1.32vw,23px)}
+ .albumtext strong{font-size:clamp(22px,1.84vw,28px);max-width:12ch}
+ .albumtext small{font-size:14px}
+ .albumtext span{font-size:15px}
+ .shot{min-height:179px}
+ .shot>span:last-child{left:8px;bottom:9px;font-size:12px;padding:6px 9px}
+}
+@media(min-width:641px) and (max-width:1039px){
+ .album{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .albumcard{display:flex;flex-direction:column;align-items:stretch}
+ .shot{min-height:auto;aspect-ratio:1.22;border-radius:24px 24px 6px 6px}
+ .albumtext{flex:1;align-items:start;justify-content:flex-start;padding:15px}
+ .albumtext strong{font-size:clamp(19px,2.48vw,25px);max-width:12ch}
+ .albumtext span{margin-top:auto}
+ .albumtext small{font-size:13px}
+}
+@media(max-width:870px){
+ .guided{display:block}.guided aside{position:static;max-height:none;margin-bottom:24px;border-radius:20px}
+ .contents{padding:5px}.contents summary{font-size:17px}.summary{display:block;margin-top:24px;padding-bottom:22px}
+ .readbuttons{display:flex;gap:9px;padding:0;margin-top:17px;flex-wrap:wrap}
+ .readbuttons .primary{font-size:15px;min-height:46px;padding:0 17px}
+ .readbuttons .text{font-size:15px}
+ .nblock{margin-bottom:31px}.nblock>p{font-size:17px}.nblock h2{gap:10px}
+ .inlineface{margin-left:14px}.nblock .house summary{font-size:15px;padding-inline:14px}
+ .nblock .house .row .avatar.src{display:none}
+}
+@media(max-width:640px){
+ .summary h2{font-size:26px}
+ .summary p{font-size:16px;line-height:1.48}
+ .readbuttons .primary,.readbuttons .text{font-size:14px;padding:0 13px;gap:6px}
+ .readbuttons .text{padding-inline:6px}.readbuttons svg{height:18px;width:18px}
+ .albumcard:first-child .albumtext small{align-items:flex-start}
+ .albumtext strong{overflow-wrap:normal}
+ .albumcard:first-child{background:#f2ecdc}
+ .albumcard:nth-child(2){background:#f5ece5}
+}
+@media(max-width:345px){.readbuttons{gap:6px}.readbuttons .primary,.readbuttons .text{font-size:13px}.readbuttons .text svg{display:none}}
+@media print{.guided{display:block}.guided aside,.guide-head .text,.nblock>.house{display:none!important}.nblock h2{break-after:avoid}.nblock p{break-inside:avoid}.nblock{break-inside:auto}}
+details.house{padding:0;border:0}
+.sheet details.house{padding:0}
+.soldierband{display:block;position:absolute;inset:0;background:#e6e5d4}
+.preview .soldierband>img{position:absolute;height:100%;width:48%;object-position:50% 27%;left:14%;border-radius:0 20px 20px 0}
+.soldierband .sprig{position:absolute;inset:0 0 0 62%;overflow:hidden}
+.soldierband .sprig img{position:absolute;width:230%;height:auto;bottom:-12%;left:-10%}
+.soldierband:before{content:'';position:absolute;inset:0 85% 0 0;background:#1f4935}
+.essay .nblock details.house{border-radius:13px;background:#eef0e7}
+.essay .nblock details.house summary:hover{background:#e2ebdb}
+.essay .nblock details.house[open]{background:#e4eedb;border-radius:22px}
+.soldierband:has(img:not([src])){background:#e8e7d8}
+@media(min-width:1040px) and (max-width:1180px){.albumtext strong{font-size:21px}}
+@media(min-width:641px) and (max-width:710px){.albumtext{padding:11px}.albumtext strong{font-size:19px}}
+@media(max-width:640px){.nblock>.house .row{padding-inline:11px}.nblock .house .row small{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.cut{transition:none!important}}
 </style>
 </head><body>
 <div id="gate" hidden><div class="wrap"><div class="logo"><svg aria-hidden="true" viewBox="0 0 42 46" xmlns="http://www.w3.org/2000/svg"><path d="M21 43V23m0 16L10 28m11 10 11-11" fill="none" stroke="#326343" stroke-width="3.3" stroke-linecap="round"/><path d="M21 0Q5 13 21 24Q37 13 21 0" fill="#36694d"/><path d="M1 12Q-2 30 18.5 31Q21 14 1 12" fill="#709840"/><path d="M41 12Q44 30 23.5 31Q21 14 41 12" fill="#e69a36"/><path d="M6 34Q8 45 19 43Q19 33 6 34" fill="#d87e36"/><path d="M36 34Q34 45 23 43Q23 33 36 34" fill="#47754a"/></svg>Родословная</div><div class="cover login"><div class="sky"><img class="river" src="river.webp" alt=""></div>
@@ -149,7 +454,7 @@ async function getScan(id){
  return cache.get(id)
 }
 let observer=new IntersectionObserver(items=>items.forEach(async i=>{
- if(!i.isIntersecting)return;let el=i.target;observer.unobserve(el);try{el.src=await getScan(el.dataset.thumb)}catch{el.parentElement.innerHTML='<span class="loading">Открыть текст истории</span>'}
+ if(!i.isIntersecting)return;let el=i.target;observer.unobserve(el);try{el.src=await getScan(el.dataset.thumb)}catch{el.replaceWith(document.createTextNode('Снимок недоступен'))}
 }),{rootMargin:'200px'});
 function thumbs(){document.querySelectorAll('img[data-thumb]:not([src])').forEach(el=>observer.observe(el))}
 const action=(text,attr,icon='',cls='secondary')=>`<button class="${cls}" ${attr}>${icon?ic(icon):''}${text}</button>`;
@@ -157,155 +462,317 @@ const jump=(text,v)=>`<button class="text" data-go="${v}">${text}${ic('right')}<
 const heading=(text,a='')=>`<div class="sectiontop"><h2>${text}</h2>${a}</div>`;
 const title=(t,p='',back='')=>`<div class="page">${back?action('К обзору','data-go="home"','left','text'):''}<h1>${t}</h1>${p?'<p>'+p+'</p>':''}</div>`;
 const external=(url,label='Открыть источник')=>`<a class="secondary" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${label}${ic('open')}</a>`;
-const av=(p,lg='')=>`<span class="avatar ${p.side} ${lg}" aria-hidden="true">${p.id==='mom'?ic('people'):p.id==='bro'?ic('people'):p.name.split(' ').map((w,n,a)=>n===0||n===2||a.length===2&&p.id==='gran'?w[0]:'').join('')}</span>`;
+const av=(p,lg='')=>D.reader.faces[p.id]?portrait(p,lg):`<span class="avatar ${p.side} ${lg}" aria-hidden="true">${p.id==='mom'?ic('people'):p.id==='bro'?ic('people'):p.name.split(' ').map((w,n,a)=>n===0||n===2||a.length===2&&p.id==='gran'?w[0]:'').join('')}</span>`;
 const strip=a=>a.filter(Boolean).join(' · ');
 const row=(text,sub,attr,lead='doc',url='')=>`<${url?'a':'button'} class="row" ${attr} ${url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':''}>${lead.startsWith('<')?lead:'<span class="avatar src">'+ic(lead)+'</span>'}<span class="inner"><strong>${esc(text)}</strong>${sub?'<small>'+esc(sub)+'</small>':''}</span>${ic(url?'open':'chev','end')}</${url?'a':'button'}>`;
 const personRow=p=>row(p.name,strip([p.role,p.years||p.place]),'data-open="p/'+p.id+'"',av(p));
 const srcRow=s=>row(s.title,strip([s.date,s.ref]),'data-open="s/'+s.id+'"',s.scan?'image':s.kind==='Семья'?'people':'doc');
-const storyRow=t=>row(t.title,t.intro,'data-open="t/'+t.id+'"','stories');
+const storyRow=t=>row(t.title,storyLabel(t),'data-open="t/'+t.id+'"','stories');
 const empty=(msg)=>`<p class="empty">${msg}</p>`;
 const list=(rows,grid=false)=>`<div class="${grid?'grid':'list'}">${rows.join('')}</div>`;
 const people=(pp,grid=false)=>list(pp.map(personRow),grid);
 const group=(label,content)=>`<h3 class="group">${label}</h3>${content}`;
 const fields=(t,p='Поиск по именам, местам и документам')=>`<label class="field">${ic('search')}<input type="search" id="${t}" placeholder="${p}" aria-label="${p}" autocomplete="off"></label>`;
 const chips=(data,value,act)=>`<div class="chips">${Object.entries(data).map(([k,label])=>`<button class="chip" data-${act}="${esc(k)}" aria-pressed="${k===value}">${esc(label)}</button>`).join('')}</div>`;
-const art={tf:['tvoice',27],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
+const art={soldier:['polk',32],director:['zg',20],olstory:['mxolmother12',95],winter:['mxdeleg09',85],dates:['mother04',96],dairy:['txhonor',11],tf:['tp61',65],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
 function cards(ts){return '<div class="stories">'+ts.map(t=>{
  let [id,y]=art[t.id]||['',0],s=S[id];let preview=s?.scan?`<img alt="" data-thumb="${id}" style="object-position:50% ${y}%">`:sky;
- return `<button class="story" data-open="t/${t.id}"><span class="preview">${preview}<span class="go">${ic('open')}</span></span><span class="copy"><span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><span class="big" style="font-size:clamp(23px,1.93vw,30px)">${t.title}</span><span>${t.intro}</span></span></button>`
+ const frame={olstory:['mxolmother12',78.2,91.3,36.8],tf:['tp61',72.1,64.4,35.6],pair:['roman11',40.7,22.3,55],winter:['mxdeleg09',65.5,80.8,27.1],musy:['gmeet',22.7,20.8,47]};if(frame[t.id])preview=crop(frame[t.id],'band');
+ if(t.id==='soldier')preview='<span class="soldierband"><span class="sprig">'+sprig+'</span><img data-thumb="polk" alt=""></span>';
+ return `<button class="story" data-open="t/${t.id}"><span class="preview">${preview}<span class="go">${ic('open')}</span></span><span class="copy"><span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><span class="big" style="font-size:clamp(23px,1.93vw,30px)">${t.title}</span><span>${storyLabel(t)} · ${countSources(t.refs.length)}</span></span></button>`
 }).join('')+'</div>'}
 function home(){
- return `<section class="cover"><div class="sky">${sky}</div><div class="intro"><div class="badge">${ic('pin')}${D.place}</div><h1>${D.a}<br>и ${D.z}</h1>${action('Открыть древо','data-go="tree"','tree','primary')}</div></section>`
- +heading('Ветви семьи',jump('Все люди','people'))+`<div class="branches">${['a','z'].map(b=>`<button class="branch ${b}" data-branch="${b}"><span class="sprig">${sprig}</span><span class="label">${side[b]}</span><span class="big">${D[b]}</span><span class="go">${ic('right')}</span></button>`).join('')}</div>`
- +heading('Семейные истории',jump('Все истории','stories'))+cards(D.T.slice(0,3))
- +heading('Каргатские газеты',action('Все выпуски','data-do="press"','stories','text'))+list(['g03','gmeet','mother04','ob2','tvoice','g18'].map(id=>srcRow(S[id])),true)
- +heading('Документы вблизи',jump('Весь архив','archive'))+list(['tcand','ivan75','g60','vc71','m62','bros'].map(id=>srcRow(S[id])),true)
+ const branches=['z','a'].map(b=>'<button class="branch '+b+'" data-branch="'+b+'"><span class="sprig">'+sprig+'</span><span class="label">'+side[b]+'</span><span class="big">'+D[b]+'</span><span class="go">'+ic('right')+'</span></button>').join('');
+ const faces=D.reader.album.map(([id,date,loc])=>{
+  const p=P[id],src=D.reader.faces[id][0];
+  return '<article class="albumcard"><button class="shot" data-photo="true" data-open="s/'+src+'" aria-label="Смотреть снимок · '+esc(p.name)+'">'+crop(D.reader.faces[id],'albumface')+'<span>'+ic('image')+date+'</span></button>'+
+   '<button class="albumtext" data-open="p/'+id+'"><small>'+ic(id==='polk14'?'image':'pin')+loc+'</small><strong>'+esc(p.name)+'</strong><span>'+(id==='polk14'?'Запись внука':'О человеке')+' '+ic('right')+'</span></button></article>'
+ }).join('');
+ return '<section class="cover"><div class="sky">'+sky+'</div><div class="intro"><div class="badge">'+ic('pin')+D.place+'</div><h1>'+D.a+'<br>и '+D.z+'</h1><div class="entry">'+action('Открыть древо','data-go="tree"','tree','primary')+action('Найти родных','data-do="search"','search','quickfind')+'</div></div></section>'+
+ '<div class="branches" aria-label="Ветви семьи">'+branches+'</div>'+
+ homeRead()+
+ heading('Семейный альбом',jump('Все люди','people'))+'<div class="album">'+faces+'</div>'+
+ heading('Истории семьи',jump('Все истории','stories'))+cards([T.soldier,T.winter,T.olstory])+
+ heading(D.reader.pressTitle,action('Все выпуски','data-do="press"','stories','text'))+list(['tp61','mxdeleg09','txhonor','mxwatch10'].map(id=>srcRow(S[id])),true)
 }
+let treeView='roots', storyView='close';
 function tree(){
- const node=k=>{const p=P[k];return `<button class="node ${p.side}" data-open="p/${p.id}">${av(p)}<span class="inner"><small>${p.role}</small><strong>${p.name}</strong></span>${ic('chev')}</button>`};
+ const node=k=>{const p=P[k];return '<button class="node '+p.side+'" data-open="p/'+k+'">'+av(p)+'<span class="inner"><small>'+p.role+'</small><strong>'+p.name+'</strong></span>'+ic('chev')+'</button>'};
  const roster=keys=>people(keys.map(k=>P[k]),true);
- const cluster=([label,ids])=>`<details class="house"><summary><span>${esc(label)}</span><span class="cnt">${ids.length}</span>${ic('chev')}</summary>${roster(ids)}</details>`;
- return title('Семейное древо','Три поколения по рассказу семьи. Выберите имя, чтобы открыть рассказ и посмотреть документы.')+
- `<div class="treepage">${node('v')}<div class="grandpair">${node('gran')}${node('gd')}</div>${node('dad')}${node('mom')}${node('ilya')}</div>` 
- +`<div class="uncle">${list([row(P.unc.name,'Брат мамы','data-open="p/unc"',av(P.unc)),row(P.ge.name,'Родство по матери подтверждено семьёй','data-open="p/ge"',av(P.ge))],true)}</div>`
- +`<p class="note">${D.treeNote}</p>`
- +heading('Родители и близкие')+list([storyRow(T.pair),storyRow(T.gkids)],true)
- +`<div class="recordtree" aria-label="Родители и сын по публикациям в прессе" role="group">${node('gmom')}${node('ifather')}${node('ge')}</div>`
- +list([srcRow(S.mother04),srcRow(S.ob2)],true)
- +group('Брат, дети и внуки',roster(['se','zr','rom','max09p','olg','vladik','vika','alex94','son94']))
- +heading('Родные из Форпоста')+`<p class="small" style="margin-bottom:16px">Семья узнала их по архивным материалам. В карточках можно сравнить совпадающие имена и увидеть, какие связи ещё предстоит проверить.</p>`
- +roster(['m','i','t','sh','bro','yu','na'])
- +heading('Другие семьи и упоминания')+
- `<p class="note">По семейному преданию, у всех носителей фамилии общие корни. В этих записях пока не установлена связь с основным древом.</p>`+
- '<div class="houses">'+D.groups.map(cluster).join('')+'</div>'
+ const cluster=([label,ids])=>fold(esc(label),roster(ids),ids.length);
+ let head=title('Семейное древо')+chips({roots:'Моё древо',kin:D.reader.familyTitle,place:D.reader.place,others:'Другие семьи'},treeView,'treeview');
+ if(treeView==='kin')return head+'<div class="recordtree" aria-label="Родители и сын по публикациям в прессе" role="group">'+node('gmom')+node('ifather')+node('ge')+'</div>'+
+ '<p class="note">'+D.treeNote+'</p>'+fold('Почему имена повторяются',familyCheck())+group('Родители в газетных объявлениях',list([srcRow(S.mother04),srcRow(S.ob2)],true))+
+ group('Близкие',roster(['se','zr']))+group('Дети и внуки в публикациях',roster(['rom','max09p','vladik','vika']))+
+ group('Родные Максима',roster(['olg','tam12']))+fold('Другие имена в поздравлениях',roster(['alex94','son94']))+group('Как нашли эти связи',list([storyRow(T.pair),storyRow(T.gkids)],true));
+ if(treeView==='place')return head+'<p class="note">Семья узнала этих людей по публикациям о селе. Кем они приходятся друг другу, известно лишь отчасти.</p>'+roster(['m','i','t'])+group(D.reader.tFamily,roster(['sh','bro','yu','na']))+group('Истории села',list([storyRow(T.tf),storyRow(T.mf),storyRow(T.ivf),storyRow(T.land)],true));
+ if(treeView==='others')return head+'<p class="note">По семейному преданию, у всех носителей фамилии общие корни. Связь этих семей с основным древом пока не установлена.</p><div class="houses">'+D.groups.map(cluster).join('')+'</div>';
+ return head+'<div class="treepage">'+node('v')+'<div class="grandpair">'+node('gran')+node('gd')+'</div>'+node('dad')+node('mom')+node('ilya')+'</div>'+
+ group('По маминой линии','<div class="uncle">'+list([row(P.unc.name,'Брат мамы','data-open="p/unc"',av(P.unc)),row(P.ge.name,'Родство подтверждено семьёй','data-open="p/ge"',av(P.ge))],true)+'</div>')+
+ '<div class="inline">'+action(D.reader.familyTitle,'data-treeview="kin"','tree')+action('Родные из села','data-treeview="place"','people','text')+'</div>'+
+ group('Великая Отечественная война',list([personRow(P.fighter),storyRow(T.soldier)],true))
 }
 function directory(){
  const f={family:'Наша семья',a:'По отцу',z:'По матери',leads:'Другие записи',all:'Все записи'};
- return title('Люди','Выберите ветвь или найдите человека по имени. Метка в карточке показывает, кем он приходится родным и откуда о нём известно.')+fields('peopleSearch','Искать по имени, месту или занятию')+chips(f,filter,'filter')+'<div id="persons"></div>'
+ return title('Люди','')+fields('peopleSearch','Искать по имени, месту или занятию')+chips(f,filter,'filter')+'<div id="persons"></div>'
 }
 function norm(s){return String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim()}
-function match(q,values){const line=norm(values.join(' '));return norm(q).split(' ').every(w=>line.includes(w))}
-const findP=(q)=>D.P.filter(p=>match(q,[p.name,p.place,p.role,p.bio,p.years]));
+function match(q,values){
+ const line=norm(values.join(' '));
+ return norm(q).split(' ').every(w=>{
+  if(line.includes(w))return true;
+  if(w.length<5||/\d/.test(w))return false;
+  const stem=w.replace(/(иями|ами|ыми|ого|ему|ями|ому|ией|ия|ий|ию|ой|ам|ем|ом|ов|ам|ым|ах|ых|а|е|у|ы|и|я|ю|ь)$/u,'');
+  return stem.length>=4&&(' '+line).includes(' '+stem)
+ })
+}
+const findP=(q)=>{
+ const rank=p=>{const words=norm(p.name).split(' ');return norm(q).split(' ').reduce((n,k)=>n+(words.includes(k)?4:match(k,[p.name])?2:0),0)};
+ return D.P.filter(p=>match(q,[p.name,p.place,p.role,p.bio,p.years])).sort((a,b)=>rank(b)-rank(a))
+};
 function fillPeople(q=''){
  let pp=findP(q),sel=pp.filter(p=>filter==='all'||(filter==='family'?p.family:filter==='leads'?!p.family:p.side===filter));
- if(q && !sel.length&&pp.length){$('#persons').innerHTML=empty('В этом разделе совпадений нет.')+group('В других разделах',people(pp,true));return}
- let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','gd','unc','ge','se','gmom','ifather','m','i','t'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
- $('#persons').innerHTML=(kin.length?people(kin,true):'')+ (others.length?group('Связь с основным древом не установлена',people(others,true)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.')
+ if(q && !sel.length&&pp.length){$('#persons').innerHTML=empty('В этом разделе совпадений нет.')+group('В других разделах',portions(pp.map(personRow),true,10));thumbs();return}
+ let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','gd','unc','ge','se','fighter','t','gmom','ifather','m','i'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
+ $('#persons').innerHTML=(kin.length?portions(kin.map(personRow),true,12):'')+ (others.length?group('Связь с основным древом не установлена',portions(others.map(personRow),true,10)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.');thumbs()
 }
-function stories(){return title('Истории','Газетные очерки, наградные листы и воспоминания. У каждой истории есть ссылки на документы.')+cards(D.T.slice(0,6))+heading('По следам однофамильцев')+cards(D.T.slice(6,9))+heading('Места и воспоминания')+cards(D.T.slice(9))}
+function stories(){
+ const sets={close:['pair','soldier','tf','vf','gkids','olstory','mf','ivf','dates'],life:['winter','dairy','director','musy','land'],more:['anm','grf','medf']};
+ return title('Истории')+action('Кто кому родня','data-go="guide"','stories','primary openstory')+chips({close:'Близкие',life:'Воспоминания и быт',more:'Другие семьи'},storyView,'storyview')+cards(sets[storyView].map(id=>T[id]))
+}
 let pressYear='all';
 function localPress(){
  const all=Object.values(D.press).flat(), selected=D.press[pressYear];
- const relevant=D.S.filter(s=>/\/nso\/(kargat|chulim)\//.test(s.url||''));
- const pic=selected?relevant.filter(s=>s.url.includes('/'+pressYear+'/')).sort((a,b)=>parseInt(a.url.split('/'+pressYear+'/')[1])-parseInt(b.url.split('/'+pressYear+'/')[1])):['g03','gmeet','g18','g60','zvoz','help02','gtalk','grem','t94','tvoice','i62','t62lead','bros','mother04','ob2','ivan75','gfather','gpho'].map(k=>S[k]);
+ const relevant=D.S.filter(s=>s.id!=='mech'&&/\/nso\/(kargat|chulim)\//.test(s.url||''));
+ const pic=selected?relevant.filter(s=>s.url.includes('/'+pressYear+'/')).sort((a,b)=>parseInt(a.url.split('/'+pressYear+'/')[1])-parseInt(b.url.split('/'+pressYear+'/')[1])):['tp61','mxwatch10','g03','kxmar04','mxdeleg09','g60','txfriend','gmeet','g18','grem','t94','tvoice','i62','t62lead','bros','mother04','ob2','ivan75','gfather','gpho'].map(k=>S[k]);
  const binders=D.books.filter(x=>x[0]==='Редакция районной газеты'&&(pressYear==='all'||x[2]===pressYear));
  const options=Object.keys(D.press).map(y=>'<option value="'+y+'" '+(y===pressYear?'selected':'')+'>'+y+' · '+D.press[y].length+'</option>').join('');
  const tab=(label,items)=>'<details class="house"><summary><span>'+label+'</span><span class="cnt">'+items.length+'</span>'+ic('chev')+'</summary>'+list(items,true)+'</details>';
  const issueRows=(arr)=>arr.map(([number,n,u])=>row('№ '+number.replace(/^0+/,'').replace(/-/g,'–'),(u.includes('po_leninskomu_puti')?'По ленинскому пути':'За изобилие')+' · полос с текстом '+n,'','open',u));
- const intro='<div class="presslead"><div><h2>Каргатские газеты</h2><p>В избранном собраны семейные публикации. Выберите год, чтобы открыть номера в библиотеке. Сведения о подшивках без онлайн-копий находятся ниже.</p></div><label>Год и число выпусков<select id="press-year"><option value="all">Избранное</option>'+options+'</select></label></div>';
- const selection=pic.length?group(selected?'О семье за '+pressYear+' год':'Избранные страницы',list(pic.map(srcRow),true)):'<p class="note">За этот год нет отдельных вырезок в семейной подборке. Подшивку можно открыть ниже.</p>';
+ const intro='<div class="presslead"><div><h2>'+D.reader.pressTitle+'</h2><p>Выберите год, чтобы найти статью или открыть весь выпуск в библиотеке.</p></div><label>Год и число выпусков<select id="press-year"><option value="all">Избранное</option>'+options+'</select></label></div>';
+ const selection=pic.length?group(selected?'О семье за '+pressYear+' год':'Избранные страницы',portions(pic.filter(v=>v.id!=='mech').map(srcRow),true)):'<p class="note">За этот год нет отдельных вырезок в семейной подборке. Подшивку можно открыть ниже.</p>';
  const issues=selected?[tab('Все выпуски за '+pressYear+' год',issueRows(selected))]:[];
  if(binders.length)issues.push(tab('Годовые комплекты в районном архиве',binders.map(([,ref,yr,t,num,u])=>row(yr+' · '+ref,t,'','archive',u))));
  if(!selected){
-  issues.push(tab('Подшивки в РГБ',D.books.filter(b=>b[0]==='Каргатская газета в РГБ').map(([,ref,yr,t,num,u])=>row(t,ref,'','archive',u))));
+  issues.push(tab('Подшивки в РГБ',D.books.filter(b=>b[0]===D.reader.holder).map(([,ref,yr,t,num,u])=>row(t,ref,'','archive',u))));
   const units=D.shelves.map(([y,n,code])=>row(n,'Шифр НГОНБ · '+code,'','archive','https://poisk.ngonb.ru/opacg/'));
   issues.push(tab('Тома в областной библиотеке',units))
  }
- return intro+'<div class="inline">'+action('Лист о семье · PDF','data-file="sheet"','download')+action('Поздравления','data-open="t/gkids"','stories','text')+'</div>'+selection+(selected?'':group('Где хранятся подшивки','<p class="small">Здесь указаны архивные шифры и номера. Ссылки РГБ и районного архива ведут в карточки. Шифры областной библиотеки можно искать в её каталоге.</p>'))+'<div class="houses">'+issues.join('')+'</div><p class="small">В указателе '+all.length.toLocaleString('ru-RU')+' выпусков районной и межрайонной газеты. В библиотеке удалось проверить текст на '+all.reduce((a,b)=>a+b[1],0).toLocaleString('ru-RU')+' полосах. Распознавание иногда пропускает строки. Вырезки открываются и без интернета в автономной копии. Для перехода к целым выпускам и описям нужен интернет.</p>';
+ return intro+readingPress()+selection+'<div class="houses">'+issues.join('')+'</div>'+fold('Как проверяли подшивки','<p>В указателе '+all.length.toLocaleString('ru-RU')+' выпусков. В библиотеке проверили доступный текст на '+all.reduce((a,b)=>a+b[1],0).toLocaleString('ru-RU')+' полосах. Распознавание иногда пропускает строки.</p><p>Автономная копия содержит только отобранные страницы. Для перехода к полным выпускам и описям нужен интернет.</p>')
 }
 document.addEventListener('change',e=>{if(e.target.id!=='press-year')return;pressYear=e.target.value;render('archive',false);$('#press-year').focus({preventScroll:true})});
 function archive(){
- let sub=chips({docs:'Источники · '+D.S.length,press:'Газеты',books:'Описи дел · '+D.books.length,letters:'Запросы в архив',files:'Выгрузки'},section,'section');
+ let sub=chips({docs:'Источники · '+D.S.length,press:'Подшивки',books:'Описи дел · '+D.books.length,letters:'Черновики запросов',files:'Скачать'},section,'section');
  if(section==='press')return title('Архив','Первоисточники, описи и материалы для продолжения поиска.')+sub+localPress();
  let body='';
- if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
- if(section==='books')body=`<p class="note">Карточки районных и областных архивов. Ссылки открывают сайт соответствующего архива. В них указаны шифр и объём каждого дела. Сами записи о жильцах и сотрудниках предстоит получить в архиве.</p>`+group('Место или учреждение',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+list(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
+ if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','recent','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='recent'?'Новые · '+D.reader.new.length:k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
+ if(section==='books')body=`<p class="note">Здесь указаны шифры и объём дел. Сами записи о жителях хранятся в архивах.</p>`+group('Место или учреждение',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+portions(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
  if(section==='letters')body=`<p class="note">Для начала сравните книги двух сёл до и после переезда в 1952 году. Перед обращением впишите данные заявителя. Ничего не отправлено.</p>`+group('Черновики обращений',list(D.letters.map(([a,b],n)=>row(a,b,'data-open="l/'+n+'"','send'))));
  if(section==='files')body=downloads();
- return title('Архив','Первоисточники, описи и материалы для продолжения поиска.')+sub+body
+ return title('Архив','')+sub+body
 }
 function fillDocs(q=''){
- const arr=D.S.filter(s=>(category==='all'||category===s.kind||category==='scans'&&s.scan)&&match(q,[s.title,s.ref,s.date,s.desc,s.kind,...D.P.filter(p=>p.refs.includes(s.id)).map(p=>p.name)]));
- $('#docs').innerHTML=arr.length?list(arr.map(srcRow),true):empty('Нет совпадений. Попробуйте другой запрос или выберите «Все».')
+ const arr=(category==='recent'?D.reader.new.map(k=>S[k]):D.S).filter(s=>(category==='all'||category==='recent'||category===s.kind||category==='scans'&&s.scan)&&match(q,[s.title,s.ref,s.date,s.desc,s.kind,...D.P.filter(p=>p.refs.includes(s.id)).map(p=>p.name)]));
+ $('#docs').innerHTML=arr.length?'<div class="found" aria-live="polite">Найдено '+arr.length+'</div>'+portions(arr.map(srcRow),true,10):empty('Нет совпадений. Попробуйте другой запрос или выберите «Все».')
 }
 function downloads(){
  return group('Для печати',list([row('Лист о семье · PDF','Портрет, газетные вырезки и ссылки на оригиналы.','data-file="sheet"','download')]))+group('Данные для семейной программы',list([row('Gramps','Семейные группы, ссылки на документы и примечания.','data-file="gramps"','download'),row('GEDCOM 5.5.1','Для импорта в другие генеалогические программы.','data-file="ged"','download'),row('Список источников','Таблица с датами, ссылками и архивными шифрами.','data-file="csv"','download')]))+`<p class="note" style="margin-top:20px">Выгрузки содержат имена родных. Сохраните их в личной папке. Оригиналы изображений находятся в папке scans полного семейного архива.</p>`
 }
 function saved(){let a=fav.map(k=>{let [type,id]=k.split('/');return type==='p'&&P[id]?personRow(P[id]):type==='s'&&S[id]?srcRow(S[id]):type==='t'&&T[id]?storyRow(T[id]):''}).filter(Boolean);return title('Закладки','Сохраняются в этом браузере. В закладках остаются только номера записей.',true)+(a.length?list(a):empty('Откройте человека, историю или источник и нажмите на значок закладки.'))}
-function method(){return title('Как устроен поиск','Материалы проверены 26 декабря 2026 года.',true)+`<section class="method">${D.method.map(([h,...ps])=>group(h,ps.map(p=>'<p>'+p+'</p>').join(''))).join('')}${group('Инструменты исследования',external('https://github.com/DenisSergeevitch/ex-ussr-kinship-research','Поиск и проверка свидетельств')+' '+external('https://github.com/gramps-project/gramps','Gramps'))}${jump('Перейти к архиву','archive')}</section>`}
+function method(){
+ return title('Как устроен поиск','Материалы проверены 26 декабря 2026 года.',true)+'<section class="method"><div class="houses">'+D.method.map(([h,...ps])=>fold(h,ps.map(prose).join(''))).join('')+'</div>'+group('Инструменты исследования',external('https://github.com/DenisSergeevitch/ex-ussr-kinship-research','Поиск и проверка свидетельств')+' '+external('https://github.com/gramps-project/gramps','Gramps'))+jump('Перейти к архиву','archive')+'</section>'
+}
 function render(v='home',reset=true){
  if(dlg.open)dlg.close();trail=[];view=v;
- const pages={home,tree,people:directory,stories,archive,saved,method,download:()=>title('Скачать материалы','',true)+downloads()};
+ const pages={home,guide:guidePage,tree,people:directory,stories,archive,saved,method,download:()=>title('Скачать материалы','',true)+downloads()};
  $('nav').innerHTML=Object.entries(nav).map(([id,t])=>`<button data-go="${id}" ${id===v?'aria-current="page"':''}>${ic(id)}${t}</button>`).join('');
  $('.tools [data-go="saved"]').classList.toggle('active',v==='saved');
  main.innerHTML=pages[v]();if(v==='people')fillPeople();if(v==='archive'&&section==='docs')fillDocs();
  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true});main.classList.remove('animate');void main.offsetWidth;main.classList.add('animate')}
- document.title=(nav[v]||'Коллекция')+' · Родословная';thumbs()
+ document.title=(nav[v]||(v==='guide'?'Кто кому родня':'Коллекция'))+' · Родословная';thumbs()
 }
 
 
-function personPage(p){
- const rels=D.R.filter(r=>r.a===p.id||r.b===p.id).map(r=>{
+// Progressive disclosure with a stable location when returning from a source.
+function crop([id,x,y,w],cls=''){
+ return '<span class="cut '+cls+'" aria-hidden="true"><img data-thumb="'+id+'" alt="" style="width:'+(10000/w)+'%;transform:translate(-'+x+'%,-'+y+'%)"></span>'
+}
+function portrait(p,lg){
+ return crop(D.reader.faces[p.id],'avatar '+p.side+' '+lg)
+}
+function prose(str){
+ // Keep initials, numerical dates and abbreviations together.
+ const parts=String(str).split(/(?<=[а-яё»)\d][.!?])\s+(?=[А-ЯЁ«0-9])/u),runs=[];
+ for(const text of parts){
+  if(!runs.length||runs.at(-1).length+text.length>210)runs.push(text);
+  else runs[runs.length-1]+=' '+text
+ }
+ return runs.map(p=>'<p>'+esc(p)+'</p>').join('')
+}
+function fold(label,body,count='',opened=false,cls=''){
+ return '<details class="house '+cls+'"'+(opened?' open':'')+'><summary><span>'+label+'</span><span class="cnt">'+count+'</span>'+ic('chev')+'</summary><div class="foldbody">'+body+'</div></details>'
+}
+function portions(rows,grid=false,n=8){
+ if(rows.length<=n)return list(rows,grid);
+ const block=rows.slice(0,n).join(''),rest=[];
+ for(let i=n;i<rows.length;i+=n)rest.push('<template>'+rows.slice(i,i+n).join('')+'</template>');
+ return '<div class="portions"><div class="'+(grid?'grid':'list')+'">'+block+'</div>'+rest.join('')+
+  '<button class="secondary more" data-more="'+n+'">'+ic('plus')+'<span>Ещё '+Math.min(rows.length-n,n)+' из '+(rows.length-n)+'</span></button></div>'
+}
+function moreRows(el){
+ const parent=el.parentElement,tmpl=parent.querySelector('template'),container=parent.firstElementChild,first=tmpl.content.firstElementChild;
+ container.append(tmpl.content);tmpl.remove();
+ const parts=[...parent.querySelectorAll('template')],total=parts.reduce((sum,t)=>sum+t.content.childElementCount,0);
+ if(!total)el.remove();else el.querySelector('span').textContent='Ещё '+parts[0].content.childElementCount+' из '+total;
+ thumbs();first?.focus({preventScroll:true})
+}
+function saveLocation(last){
+ last.pos=sheet.scrollTop;
+ last.q=$('#search')?.value||'';
+ last.folds=[...sheet.querySelectorAll('details')].map(e=>e.open);
+ last.lists=[...sheet.querySelectorAll('.portions')].map(e=>e.querySelectorAll('template').length);
+ last.index=[...sheet.querySelectorAll('button,a,input,summary')].indexOf(document.activeElement)
+}
+function restoreLocation(last){
+ if(last.lists)[...sheet.querySelectorAll('.portions')].forEach((item,i)=>{
+  while(item.querySelectorAll('template').length>last.lists[i]&&item.querySelector('.more'))moreRows(item.querySelector('.more'))
+ });
+ if(last.folds)[...sheet.querySelectorAll('details')].forEach((e,i)=>e.open=Boolean(last.folds[i]));
+ if(last.index>=0)sheet.querySelectorAll('button,a,input,summary')[last.index]?.focus({preventScroll:true});
+ sheet.scrollTop=last.pos;thumbs()
+}
+function birthList(p){
+ const annals=D.reader.tracks[p.id];
+ if(!annals)return '<div class="reading">'+prose(p.bio)+'</div>';
+ return '<div class="annals">'+annals.map(([date,label,id])=>'<button data-open="s/'+id+'"><b>'+date+'</b><span>'+esc(label)+'</span>'+ic(S[id].scan?'image':'chev')+'</button>').join('')+'</div>'+
+  fold('Подробная биография',prose(p.bio),'',false,'bio')
+}
+const storyLabel=t=>D.reader.chapters[t.id].length+' глав'+([2,3,4].includes(t.body.length)?'ы':'');
+const countSources=n=>n+' '+(n%100>=11&&n%100<=14?'источников':n%10===1?'источник':[2,3,4].includes(n%10)?'источника':'источников');
+function articlePage(t){
+ const chapters=D.reader.chapters[t.id],ref=D.reader.links[t.id];
+ const content=t.body.map((p,i)=>{
+  const s=S[ref[i]];
+  return fold('<em>'+pad(i+1)+'</em>'+esc(chapters[i]),prose(p)+(s?'<div class="evidence">'+srcRow(s)+'</div>':''),'',i===0,'part')
+ }).join('');
+ const rows=[...new Set(t.refs)].map(k=>srcRow(S[k]));
+ return '<span class="tag">'+ic('stories')+esc(t.scope||side[t.side])+' · '+storyLabel(t)+'</span><h2>'+esc(t.title)+'</h2><p class="introline">'+esc(t.intro)+'</p>'+
+ '<section class="houses chapter">'+content+'</section>'+
+ '<div class="houses aux">'+fold('Люди в этой истории',people(t.who.map(id=>P[id])),t.who.length)+fold('Все источники',portions(rows),rows.length)+'</div>'
+}
+function personContent(p){
+ const links=D.R.filter(r=>r.a===p.id||r.b===p.id).map(r=>{
   let forward=r.a===p.id,o=P[forward?r.b:r.a],f=o.gender==='F';
   let name=r.how==='relative-of'?'Родство по матери':r.how==='mother-in-law-of'?(forward?'Зять':'Тёща'):r.how==='grandparent-of'?(forward?(f?'Внучка':'Внук'):(f?'Бабушка':'Дедушка')):r.how==='parent-of'?(forward?(f?'Дочь':'Сын'):(f?'Мать':'Отец')):r.how==='spouse-of'?(f?'Жена':'Муж'):(f?'Сестра':'Брат');
-  return row(o.name,name+' · '+r.why,'data-open="p/'+o.id+'"',av(o))
+  return {r,o,name,link:row(o.name,name,'data-open="p/'+o.id+'"',av(o))}
  });
- const texts=D.T.filter(t=>t.who.includes(p.id));
- const compare=({gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
- return av(p,'large')+`<span class="tag">${p.family?p.role:'Вне основного древа · '+p.role}</span><h2>${p.name}</h2><p class="introline">${p.bio}</p>`+
- (p.place||p.years?`<p class="tag" style="margin-top:16px">${ic(p.place?'pin':'calendar')}${strip([p.place,p.years])}</p>`:'')+
- (p.id==='ge'?'<div class="inline">'+action('Лист о семье · PDF','data-file="sheet"','download')+action('Подписи родных','data-open="s/g03"','stories','text')+'</div>':'')+
- (rels.length?group('Семейные связи',list(rels)):'')+
- (compare?group('Для сравнения',people(compare.map(id=>P[id]))):'')+
- (texts.length?group('Истории',list(texts.map(storyRow))):'')+
- group('Источники',list(p.refs.map(id=>srcRow(S[id]))))
+ const texts=D.T.filter(t=>t.who.includes(p.id)),shots=D.reader.shots[p.id]||[];
+ const compare=({fighter:['unc','polk14','war14'],war14:['polk14','fighter'],polk14:['fighter','war14','sem25'],vp11:['vladik'],vladik:['vp11'],sem25:['polk14'],gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['fighter','se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
+ const tabs={main:'Главное'};
+ if(links.length||compare)tabs.kin='Родные';
+ tabs.refs='Источники';
+ const current=trail.at(-1).panel||'main';
+ const biography='<div class="profile">'+(shots.length?'<button data-photo="true" data-open="s/'+shots[0]+'" aria-label="Открыть портрет">'+av(p,'large')+'</button>':av(p,'large'))+
+ '<div><span class="tag">'+esc(p.family?p.role:'Вне древа · '+p.role)+'</span><h2>'+esc(p.name)+'</h2>'+
+ (p.place||p.years?'<p>'+esc(strip([p.place,p.years]))+'</p>':'')+'</div></div>';
+ let content='';
+ if(current==='kin'){
+  content=(links.length?list(links.map(a=>a.link))+fold('Откуда известны связи',links.map(({o,r})=>'<section class="basis"><strong>'+esc(o.name)+'</strong>'+prose(r.why)+r.refs.slice(0,2).map(k=>srcRow(S[k])).join('')+'</section>').join('')):'')+
+  (compare?group('Для сравнения','<p class="small">Эти записи ведутся отдельно. Совпадение имён или фамилий требует проверки.</p>'+people(compare.map(id=>P[id]))):'')
+ }else if(current==='refs'){
+  const priority=new Set([...(D.reader.tracks[p.id]||[]).map(v=>v[2]),...shots]);
+  const refs=[...new Set(p.refs)].sort((a,b)=>Number(priority.has(b))-Number(priority.has(a)));
+  content=(shots.length?group('Фотографии из газет',list(shots.map(id=>srcRow(S[id])))):'')+
+    group('Все источники · '+refs.length,portions(refs.map(id=>srcRow(S[id]))))+
+    (p.id==='ge'?action('Лист о семье · PDF','data-file="sheet"','download'):'')
+ }else{
+  content=birthList(p)+(links.length?group('Близкие',list(links.slice(0,3).map(a=>a.link)))+(links.length>3?action('Все связи · '+links.length,'data-panel="kin"','people','text'):''):'')+
+   (texts.length?group('Истории',portions(texts.map(storyRow),false,3)):'')+
+   '<div class="inline">'+action('Все источники · '+p.refs.length,'data-panel="refs"','archive')+'</div>'
+ }
+ return biography+'<div class="switch" role="group" aria-label="Разделы карточки">'+Object.entries(tabs).map(([v,label])=>'<button data-panel="'+v+'" aria-pressed="'+(v===current)+'">'+label+'</button>').join('')+'</div><div class="panel">'+content+'</div>'
 }
+function shortDescription(s){
+ if(s.id==='polk'||!s.scan||s.desc.length<175)return '<div class="reading">'+prose(s.desc)+'</div>';
+ return fold('Что видно на странице',prose(s.desc),'',false,'caption')
+}
+function relatedSheets(id){
+ const sets=[['polk','served'],['film1','film2','lookup'],['malK','malV','par14'],['mxolmother12','max09'],['mxvladmas11','mxvladpool11'],['zg','vote17','work00'],['mother04','kxmar04','mother04b'],['max09','kxmax09'],['ob2','kxivan12','ob1'],['zmem','kxzina20'],['mxhorse09','mxreply09'],['mxdeleg09','mxhalit02'],['tp61','tvoice','txhonor'],['txquarter','txmay'],['set','t62lead','tree'],['bros','bros2'],['ivan75','ivanissue','gfather']];
+ const ids=sets.find(x=>x.includes(id))||[];
+ return ids.length?group('Сверить с другой страницей',list(ids.filter(k=>k!==id).map(k=>srcRow(S[k])))):''
+}
+function familyCheck(){
+ return '<p>Здесь собраны записи о трёх поколениях и газетные свидетельства. Нужна запись, в которой перечислены дети одной семьи.</p><div class="grid">'+
+ [['gran','gd'],['gmom','ifather'],['m','i']].map(([a,b],n)=>'<div class="comparison"><b>'+['По рассказу семьи','Родители из объявлений','Записи о жителях села'][n]+'</b>'+people([P[a],P[b]])+'</div>').join('')+'</div>'
+}
+function homeRead(){
+ return '<section class="summary"><div><h2>Кто кому родня</h2><p>'+esc(D.reader.lead)+'</p><p>'+esc(D.reader.second)+'</p></div><div class="readbuttons">'+action('Читать рассказ','data-go="guide"','stories','primary')+action(T.soldier.title,'data-open="t/soldier"','people','text')+'</div></section>'
+}
+function guidePage(){
+ const chunks=D.reader.guide;
+ const links=chunks.map(([h],i)=>'<button data-chapter="'+i+'"><span>'+pad(i+1)+'</span>'+esc(h)+'</button>').join('');
+ const blocks=chunks.map(([title,paras,ids,refs],i)=>{
+  let photo=({3:'t',4:'ge',6:'polk14'})[i];
+  return '<section class="nblock" id="ch'+i+'" tabindex="-1"><h2><span>'+pad(i+1)+'</span>'+esc(title)+'</h2>'+
+   (photo?'<button class="inlineface" data-photo="true" data-open="s/'+D.reader.faces[photo][0]+'" aria-label="Открыть фотографию">'+crop(D.reader.faces[photo],'fphoto')+'</button>':'')+
+   paras.map(p=>'<p>'+esc(p)+'</p>').join('')+
+   fold('Кто упоминается в рассказе',people(ids.map(k=>P[k])),ids.length)+
+   fold('На чём основан рассказ',list(refs.map(k=>srcRow(S[k])))+(i===2?list(D.books.filter(x=>x[0]===D.reader.place&&['12','13'].includes(x[1].split(' ').at(-1))).map(x=>row(x[1],x[2]+' · '+x[3],'','archive',x[5]))):''))+'</section>'
+ }).join('');
+ return '<div class="guide-head">'+title('Кто кому родня','Семейная история от первого лица по рассказу Ильи, газетам и архивным документам.',true)+'</div><div class="guided"><aside><details class="contents" '+(innerWidth>870?'open':'')+'><summary>Содержание'+ic('chev')+'</summary>'+links+'</details></aside><div class="essay">'+blocks+'<div class="inline">'+action('Открыть древо','data-go="tree"','tree','primary')+action('К началу рассказа','data-chapter="0"','stories','text')+'</div></div></div>'
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-chapter]');if(!b)return;
+ const dst=$('#ch'+b.dataset.chapter);if(!dst)return;
+ if(innerWidth<=870)$('.contents').open=false;
+ document.querySelectorAll('.contents button').forEach(el=>el.setAttribute('aria-current',el.dataset.chapter===b.dataset.chapter?'location':'false'));
+ dst.focus({preventScroll:true});dst.scrollIntoView({block:'start'})
+});
+function readingPress(){
+ return '<div class="presslinks">'+action('Новые находки','data-section="docs" data-category="recent"','image')+action('Поздравления','data-open="t/gkids"','stories','text')+action('Лист о семье · PDF','data-file="sheet"','download','text')+'</div>'
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');
+ if(!el||!D)return;
+ const d=el.dataset;
+ if(d.more)moreRows(el);
+ else if(d.panel){
+  const state=trail.at(-1);state.panel=d.panel;state.pos=0;state.folds=null;state.lists=null;state.index=-1;
+  sheet.innerHTML=personContent(P[state.key.split('/')[1]]);sheet.scrollTop=0;thumbs();
+  sheet.querySelector('.switch [aria-pressed=true]').focus({preventScroll:true})
+ }else if(d.treeview||d.storyview){
+  if(d.treeview)treeView=d.treeview;
+  if(d.storyview)storyView=d.storyview;
+  render(view,!el.classList.contains('chip'));
+  main.querySelector('.chips [aria-pressed=true]')?.focus({preventScroll:true});
+ }
+});
+
+function personPage(p){return personContent(p)}
 function sourcePage(s){
  const peers=D.P.filter(p=>p.refs.includes(s.id));
  const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):['tvoice','roman11'].includes(s.id)?action('Портрет','data-do="portrait"','','pill'):''):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
- return `<span class="tag">${ic('calendar')}${strip([s.date,s.kind])}</span><h2>${s.title}</h2><p class="introline">${s.desc}</p><p class="small">${s.ref}</p>`+viewer+
+ return `<span class="tag">${ic('calendar')}${strip([s.date,s.kind])}</span><h2>${s.title}</h2><p class="small">${s.ref}</p>${shortDescription(s)}`+viewer+relatedSheets(s.id)+
  (s.url?`<div class="inline">${external(s.url,s.kind==='Описи'?'Открыть опись':'Открыть источник')}${s.scan?action('Сохранить лист','data-do="scan"','download','text'):''}</div>`:'')+
  (peers.length?group('Связанные записи',people(peers)):'')
 }
-function storyPage(t){
- return `<span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><h2>${t.title}</h2><p class="introline">${t.intro}</p><article>${t.body.map(p=>'<p>'+p+'</p>').join('')}</article>`+group('Документы и публикации',list(t.refs.map(k=>srcRow(S[k]))))+group('Люди в этой истории',people(t.who.map(id=>P[id])))
-}
+function storyPage(t){return articlePage(t)}
 function letterPage(n){
  let [title,ref,text,url]=D.letters[n];
  return `<span class="tag">Черновик · ${ref}</span><h2>${title}</h2><div class="letter">${esc(text)}</div><div class="inline">${action('Скопировать','data-do="copy"','copy')}${action('Скачать текст','data-do="letter"','download')}${external(url,'Перейти в архив')}</div><p class="small">Черновик останется на вашем устройстве. Проверьте условия доступа и стоимость до заказа копий.</p>`
 }
 function searchPage(q=''){
  let out=$('.result');
- if(!norm(q)){out.innerHTML=group('Семья',people([P.gran,P.gd,P.unc,P.v,P.m,P.i,P.t,P.ge,P.se]));return}
+ if(!norm(q)){out.innerHTML=group('Семья',people([P.gran,P.gd,P.unc,P.v,P.m,P.i,P.t,P.ge,P.se]));thumbs();return}
  let pp=findP(q),ss=D.S.filter(s=>match(q,[s.title,s.ref,s.desc,s.date])),tt=D.T.filter(t=>match(q,[t.intro,t.title,...t.body])),bb=D.books.filter(x=>match(q,x.slice(0,5)));
- out.innerHTML=(pp.length?group('Люди · '+pp.length,people(pp)):'')+(tt.length?group('Истории · '+tt.length,list(tt.map(storyRow))):'')+(ss.length?group('Источники · '+ss.length,list(ss.map(srcRow))):'')+(bb.length?group('Дела · '+bb.length,list(bb.map(([b,r,d,n,l,url])=>row(r+' · '+d,n,'','archive',url)))):'')||empty('По этому запросу ничего не нашлось. Попробуйте часть слова.')
+ out.innerHTML=(pp.length?group('Люди · '+pp.length,portions(pp.map(personRow),false,5)):'')+(tt.length?group('Истории · '+tt.length,portions(tt.map(storyRow),false,4)):'')+(ss.length?group('Источники · '+ss.length,portions(ss.map(srcRow),false,5)):'')+(bb.length?group('Дела · '+bb.length,portions(bb.map(([b,r,d,n,l,url])=>row(r+' · '+d,n,'','archive',url)))):'')||empty('По этому запросу ничего не нашлось. Попробуйте часть слова.');thumbs()
 }
 function updateBookmark(){
  let key=trail.at(-1)?.key,active=fav.includes(key);
  $('#save').setAttribute('aria-pressed',String(active));$('#save').setAttribute('aria-label',active?'Убрать из закладок':'Добавить в закладки')
 }
-function pop(key,back=false){
- if(!back){if(trail.length){let last=trail.at(-1);last.pos=sheet.scrollTop;last.q=$('#search')?.value||''}trail.push({key,pos:0})}
+function pop(key,back=false,photo=false){
+ if(!back){if(trail.length)saveLocation(trail.at(-1));trail.push({key,pos:0,photo})}
  let [kind,id]=key.split('/'),o=trail.at(-1);
  $('#modalName').textContent=({p:'Личная карточка',s:'Источник',t:'История',l:'Запрос в архив',find:'Поиск'})[kind]||'';
  $('#back').hidden=trail.length<2;$('#save').hidden=!['p','s','t'].includes(kind);updateBookmark();
@@ -314,6 +781,7 @@ function pop(key,back=false){
  sheet.scrollTop=o.pos;
  if(kind==='find'){$('#search').value=o.q||'';searchPage(o.q);$('#search').focus({preventScroll:true});sheet.scrollTop=o.pos}
  else{$('#close').focus({preventScroll:true})}
+ restoreLocation(o);
  if(kind==='s'&&S[id].scan)loadPage(S[id],key);
 }
 function setZoom(z,move=false){
@@ -332,7 +800,7 @@ async function loadPage(s,key){
   if(!fr.isConnected||trail.at(-1)?.key!==key)return;
   fr.replaceChildren(im);
   if(s.box){
-   let [l,t,w,h]=s.box;fr.insertAdjacentHTML('beforeend',`<span class="mark" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></span>`);target()
+   let [l,t,w,h]=s.box;fr.insertAdjacentHTML('beforeend',`<span class="mark" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></span>`);if(s.id==='roman11'&&trail.at(-1)?.photo)sheet.querySelector('[data-do=portrait]')?.click();else target()
   }
  }catch{fr.innerHTML='<span class="loading">Скан не загрузился. Воспользуйтесь ссылкой на источник или откройте автономную копию.</span>'}
 }
@@ -348,15 +816,16 @@ document.addEventListener('input',e=>{let fn={search:searchPage,docSearch:fillDo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open){e.preventDefault();endDialog();return}if(e.key==='/'&&!dlg.open&&D&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();pop('find')}});
 document.addEventListener('click',async e=>{
  const el=e.target.closest('button');if(!el||!D)return;let d=el.dataset,cur=trail.at(-1)?.key||'',id=cur.split('/')[1];
- if(d.go){if(d.go==='people')filter='family';if(d.go==='archive'){section='docs';category='all'}render(d.go)}
+ if(d.go){if(d.go==='tree')treeView='roots';if(d.go==='stories')storyView='close';if(d.go==='people')filter='family';if(d.go==='archive'){section='docs';category='all'}render(d.go)}
  else if(d.branch){filter=d.branch;render('people')}
- else if(d.open)pop(d.open);
+ else if(d.open)pop(d.open,false,!!d.photo);
  else if(d.filter||d.category||d.section||d.book){
   let prev=$('#peopleSearch')?.value||$('#docSearch')?.value||'';
-  if(d.filter)filter=d.filter;if(d.category)category=d.category;if(d.section)section=d.section;if(d.book)book=d.book;
+  if(d.filter)filter=d.filter;if(d.category)category=d.category;if(d.section){section=d.section;if(!d.category)category='all'}if(d.book)book=d.book;
   render(view,false);
   let input=$('#peopleSearch')||$('#docSearch');
   if(prev&&input){input.value=prev;input.dispatchEvent(new Event('input',{bubbles:true}))}
+  const attr=['filter','category','book','section'].find(k=>d[k]);main.querySelector('[data-'+attr+'][aria-pressed=true]')?.focus({preventScroll:true});
  }
  else if(d.file==='sheet')download(base64(D.exports.sheet),'Family.pdf','application/pdf');
  else if(d.file)download(base64(D.exports[d.file]),d.file==='csv'?'Sources.csv':'Family.'+d.file);
