@@ -396,6 +396,25 @@ details.house{padding:0;border:0}
 @media(min-width:641px) and (max-width:710px){.albumtext{padding:11px}.albumtext strong{font-size:19px}}
 @media(max-width:640px){.nblock>.house .row{padding-inline:11px}.nblock .house .row small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.cut{transition:none!important}}
+
+.latest-leaves{display:flex;align-items:center;gap:22px;margin-top:22px;padding:12px 22px 12px 12px;background:#e6eddb;border-radius:26px;color:#213e2e}
+.latest-leaves .browse{display:flex;flex:1;align-items:center;gap:20px;text-align:left;min-width:0;border-radius:18px}
+.latest-leaves .print{width:125px;height:76px;border-radius:17px;flex-shrink:0;background:#d9d4c7}
+.latest-leaves .leadcopy{display:grid;gap:4px;padding-block:4px}
+.latest-leaves strong{font-size:clamp(20px,1.66vw,26px);font-weight:550;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+.latest-leaves small{font-size:16px;line-height:1.35;color:#415844;max-width:70ch;text-wrap:pretty}
+.latest-leaves .browse>svg{margin-left:auto;flex:none;width:24px;height:24px}
+.latest-leaves .secondary,.new-links .secondary{min-height:48px;flex-shrink:0}
+.new-links{margin-bottom:20px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.new-links p{text-wrap:pretty;color:#415844;max-width:70ch;font-size:17px;line-height:1.46;margin:0}
+.chunkhint{font-weight:500;line-height:1.38;color:#354e3d;margin:0 0 12px}
+.chapter .evidence .list{margin-top:0}
+.sheet .chapter .foldbody .evidence .row{width:100%;text-align:left}
+.latest-leaves button:focus-visible,.new-links button:focus-visible,summary:focus-visible{outline:3px solid #18573c;outline-offset:3px}
+@media(hover:hover){.latest-leaves .browse:hover strong{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}}
+@media(max-width:860px){.latest-leaves{gap:12px;padding:12px 17px 12px 12px}.latest-leaves .browse{gap:12px}.latest-leaves .print{width:89px;height:78px}.latest-leaves small{font-size:15px}}
+@media(max-width:670px){.latest-leaves{display:grid;padding:14px;gap:10px;border-radius:23px;margin-top:16px}.latest-leaves .print{width:70px;height:82px;border-radius:14px}.latest-leaves .leadcopy{gap:5px}.latest-leaves .secondary{justify-content:center;min-height:44px;width:100%}.latest-leaves .browse>svg{width:19px;height:19px}.latest-leaves strong{font-size:20px}.latest-leaves small{font-size:14px}.latest-leaves .browse{gap:11px}.new-links{gap:9px}.new-links p{font-size:16px}.new-links .secondary{font-size:15px}}
+@media(max-width:375px){.latest-leaves .print{width:54px}.latest-leaves .browse>svg{display:none}}
 </style>
 </head><body>
 <div id="gate" hidden><div class="wrap"><div class="logo"><svg aria-hidden="true" viewBox="0 0 42 46" xmlns="http://www.w3.org/2000/svg"><path d="M21 43V23m0 16L10 28m11 10 11-11" fill="none" stroke="#326343" stroke-width="3.3" stroke-linecap="round"/><path d="M21 0Q5 13 21 24Q37 13 21 0" fill="#36694d"/><path d="M1 12Q-2 30 18.5 31Q21 14 1 12" fill="#709840"/><path d="M41 12Q44 30 23.5 31Q21 14 41 12" fill="#e69a36"/><path d="M6 34Q8 45 19 43Q19 33 6 34" fill="#d87e36"/><path d="M36 34Q34 45 23 43Q23 33 36 34" fill="#47754a"/></svg>Родословная</div><div class="cover login"><div class="sky"><img class="river" src="river.webp" alt=""></div>
@@ -455,7 +474,7 @@ async function getScan(id){
 }
 let observer=new IntersectionObserver(items=>items.forEach(async i=>{
  if(!i.isIntersecting)return;let el=i.target;observer.unobserve(el);try{el.src=await getScan(el.dataset.thumb)}catch{el.replaceWith(document.createTextNode('Снимок недоступен'))}
-}),{rootMargin:'200px'});
+}),{rootMargin:'485px 0px'});
 function thumbs(){document.querySelectorAll('img[data-thumb]:not([src])').forEach(el=>observer.observe(el))}
 const action=(text,attr,icon='',cls='secondary')=>`<button class="${cls}" ${attr}>${icon?ic(icon):''}${text}</button>`;
 const jump=(text,v)=>`<button class="text" data-go="${v}">${text}${ic('right')}</button>`;
@@ -474,10 +493,10 @@ const people=(pp,grid=false)=>list(pp.map(personRow),grid);
 const group=(label,content)=>`<h3 class="group">${label}</h3>${content}`;
 const fields=(t,p='Поиск по именам, местам и документам')=>`<label class="field">${ic('search')}<input type="search" id="${t}" placeholder="${p}" aria-label="${p}" autocomplete="off"></label>`;
 const chips=(data,value,act)=>`<div class="chips">${Object.entries(data).map(([k,label])=>`<button class="chip" data-${act}="${esc(k)}" aria-pressed="${k===value}">${esc(label)}</button>`).join('')}</div>`;
-const art={soldier:['polk',32],director:['zg',20],olstory:['mxolmother12',95],winter:['mxdeleg09',85],dates:['mother04',96],dairy:['txhonor',11],tf:['tp61',65],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
+const art={roots:['pt1911',23],ptwar:['ptstar',23],ptvillage:['pt1904',34],soldier:['polk',32],director:['zg',20],olstory:['mxolmother12',95],winter:['mxdeleg09',85],dates:['mother04',96],dairy:['txhonor',11],tf:['tp61',65],pair:['roman11',18],musy:['gmeet',18],gkids:['g03',3],mf:['m62',52],vf:['vl',96],ivf:['gpho',4],anm:['ai1',35],medf:['nm3',20],grf:['gr',0],land:['village',33]};
 function cards(ts){return '<div class="stories">'+ts.map(t=>{
  let [id,y]=art[t.id]||['',0],s=S[id];let preview=s?.scan?`<img alt="" data-thumb="${id}" style="object-position:50% ${y}%">`:sky;
- const frame={olstory:['mxolmother12',78.2,91.3,36.8],tf:['tp61',72.1,64.4,35.6],pair:['roman11',40.7,22.3,55],winter:['mxdeleg09',65.5,80.8,27.1],musy:['gmeet',22.7,20.8,47]};if(frame[t.id])preview=crop(frame[t.id],'band');
+ const frame={olstory:['mxolmother12',78.2,91.3,36.8],tf:['tp61',72.1,64.4,35.6],pair:['roman11',40.7,22.3,55],winter:['mxdeleg09',65.5,80.8,27.1],musy:['gmeet',22.7,20.8,47]};Object.assign(frame,D.reader.frames);if(frame[t.id])preview=crop(frame[t.id],'band');
  if(t.id==='soldier')preview='<span class="soldierband"><span class="sprig">'+sprig+'</span><img data-thumb="polk" alt=""></span>';
  return `<button class="story" data-open="t/${t.id}"><span class="preview">${preview}<span class="go">${ic('open')}</span></span><span class="copy"><span class="tag">${ic('stories')}${t.scope||side[t.side]}</span><span class="big" style="font-size:clamp(23px,1.93vw,30px)">${t.title}</span><span>${storyLabel(t)} · ${countSources(t.refs.length)}</span></span></button>`
 }).join('')+'</div>'}
@@ -490,9 +509,9 @@ function home(){
  }).join('');
  return '<section class="cover"><div class="sky">'+sky+'</div><div class="intro"><div class="badge">'+ic('pin')+D.place+'</div><h1>'+D.a+'<br>и '+D.z+'</h1><div class="entry">'+action('Открыть древо','data-go="tree"','tree','primary')+action('Найти родных','data-do="search"','search','quickfind')+'</div></div></section>'+
  '<div class="branches" aria-label="Ветви семьи">'+branches+'</div>'+
- homeRead()+
+ latestLeaves()+homeRead()+
  heading('Семейный альбом',jump('Все люди','people'))+'<div class="album">'+faces+'</div>'+
- heading('Истории семьи',jump('Все истории','stories'))+cards([T.soldier,T.winter,T.olstory])+
+ heading('Истории семьи',jump('Все истории','stories'))+cards([T.roots,T.ptwar,T.soldier])+
  heading(D.reader.pressTitle,action('Все выпуски','data-do="press"','stories','text'))+list(['tp61','mxdeleg09','txhonor','mxwatch10'].map(id=>srcRow(S[id])),true)
 }
 let treeView='roots', storyView='close';
@@ -510,7 +529,8 @@ function tree(){
  return head+'<div class="treepage">'+node('v')+'<div class="grandpair">'+node('gran')+node('gd')+'</div>'+node('dad')+node('mom')+node('ilya')+'</div>'+
  group('По маминой линии','<div class="uncle">'+list([row(P.unc.name,'Брат мамы','data-open="p/unc"',av(P.unc)),row(P.ge.name,'Родство подтверждено семьёй','data-open="p/ge"',av(P.ge))],true)+'</div>')+
  '<div class="inline">'+action(D.reader.familyTitle,'data-treeview="kin"','tree')+action('Родные из села','data-treeview="place"','people','text')+'</div>'+
- group('Великая Отечественная война',list([personRow(P.fighter),storyRow(T.soldier)],true))
+ group('Родственники из семейных рассказов',list([personRow(P.pt),storyRow(T.roots)],true))+
+ group('Великая Отечественная война',list([personRow(P.fighter),storyRow(T.soldier),storyRow(T.ptwar)],true))
 }
 function directory(){
  const f={family:'Наша семья',a:'По отцу',z:'По матери',leads:'Другие записи',all:'Все записи'};
@@ -533,12 +553,12 @@ const findP=(q)=>{
 function fillPeople(q=''){
  let pp=findP(q),sel=pp.filter(p=>filter==='all'||(filter==='family'?p.family:filter==='leads'?!p.family:p.side===filter));
  if(q && !sel.length&&pp.length){$('#persons').innerHTML=empty('В этом разделе совпадений нет.')+group('В других разделах',portions(pp.map(personRow),true,10));thumbs();return}
- let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','gd','unc','ge','se','fighter','t','gmom','ifather','m','i'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
+ let kin=sel.filter(p=>p.family).sort((a,b)=>{const order=['ilya','dad','mom','v','gran','gd','unc','ge','pt','se','fighter','t','gmom','ifather','m','i'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;return rank(a.id)-rank(b.id)}),others=sel.filter(p=>!p.family);
  $('#persons').innerHTML=(kin.length?portions(kin.map(personRow),true,12):'')+ (others.length?group('Связь с основным древом не установлена',portions(others.map(personRow),true,10)):'') ||empty('Совпадений нет. Попробуйте часть фамилии или название села.');thumbs()
 }
 function stories(){
- const sets={close:['pair','soldier','tf','vf','gkids','olstory','mf','ivf','dates'],life:['winter','dairy','director','musy','land'],more:['anm','grf','medf']};
- return title('Истории')+action('Кто кому родня','data-go="guide"','stories','primary openstory')+chips({close:'Близкие',life:'Воспоминания и быт',more:'Другие семьи'},storyView,'storyview')+cards(sets[storyView].map(id=>T[id]))
+ const sets={added:D.reader.added,close:['roots','ptwar','ptvillage','pair','soldier','tf','vf','gkids','olstory','mf','ivf','dates'],life:['winter','dairy','director','musy','land'],more:['anm','grf','medf']};
+ return title('Истории')+action('Кто кому родня','data-go="guide"','stories','primary openstory')+(storyView==='added'?'<div class="new-links"><p>'+esc(D.reader.leavesTitle)+'</p>'+batchLink()+'</div>':'')+chips({added:'Новые находки',close:'Близкие',life:'Воспоминания и быт',more:'Другие семьи'},storyView,'storyview')+cards(sets[storyView].map(id=>T[id]))
 }
 let pressYear='all';
 function localPress(){
@@ -565,14 +585,14 @@ function archive(){
  let sub=chips({docs:'Источники · '+D.S.length,press:'Подшивки',books:'Описи дел · '+D.books.length,letters:'Черновики запросов',files:'Скачать'},section,'section');
  if(section==='press')return title('Архив','Первоисточники, описи и материалы для продолжения поиска.')+sub+localPress();
  let body='';
- if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','recent','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='recent'?'Новые · '+D.reader.new.length:k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
+ if(section==='docs')body=fields('docSearch','Найти имя, год, название или шифр дела')+chips(Object.fromEntries(['all','batch','recent','scans',...new Set(D.S.map(s=>s.kind))].map(k=>[k,k==='all'?'Все':k==='batch'?'Новые сканы · '+D.reader.batch.length:k==='recent'?'Пополнения · '+D.reader.new.length:k==='scans'?'Со сканом':k])),category,'category')+'<div id="docs"></div>';
  if(section==='books')body=`<p class="note">Здесь указаны шифры и объём дел. Сами записи о жителях хранятся в архивах.</p>`+group('Место или учреждение',chips(Object.fromEntries([...new Set(D.books.map(r=>r[0]))].map(k=>[k,k])),book,'book'))+portions(D.books.filter(r=>r[0]===book).map(([b,ref,range,name,pg,url])=> row(ref+' · '+range,strip([name,pg?pg+' л.':'']),'','archive',url)));
  if(section==='letters')body=`<p class="note">Для начала сравните книги двух сёл до и после переезда в 1952 году. Перед обращением впишите данные заявителя. Ничего не отправлено.</p>`+group('Черновики обращений',list(D.letters.map(([a,b],n)=>row(a,b,'data-open="l/'+n+'"','send'))));
  if(section==='files')body=downloads();
  return title('Архив','')+sub+body
 }
 function fillDocs(q=''){
- const arr=(category==='recent'?D.reader.new.map(k=>S[k]):D.S).filter(s=>(category==='all'||category==='recent'||category===s.kind||category==='scans'&&s.scan)&&match(q,[s.title,s.ref,s.date,s.desc,s.kind,...D.P.filter(p=>p.refs.includes(s.id)).map(p=>p.name)]));
+ const arr=(category==='recent'||category==='batch'?D.reader[category==='batch'?'batch':'new'].map(k=>S[k]):D.S).filter(s=>(category==='all'||category==='recent'||category==='batch'||category===s.kind||category==='scans'&&s.scan)&&match(q,[s.title,s.ref,s.date,s.desc,s.kind,...D.P.filter(p=>p.refs.includes(s.id)).map(p=>p.name)]));
  $('#docs').innerHTML=arr.length?'<div class="found" aria-live="polite">Найдено '+arr.length+'</div>'+portions(arr.map(srcRow),true,10):empty('Нет совпадений. Попробуйте другой запрос или выберите «Все».')
 }
 function downloads(){
@@ -647,13 +667,13 @@ function birthList(p){
  return '<div class="annals">'+annals.map(([date,label,id])=>'<button data-open="s/'+id+'"><b>'+date+'</b><span>'+esc(label)+'</span>'+ic(S[id].scan?'image':'chev')+'</button>').join('')+'</div>'+
   fold('Подробная биография',prose(p.bio),'',false,'bio')
 }
-const storyLabel=t=>D.reader.chapters[t.id].length+' глав'+([2,3,4].includes(t.body.length)?'ы':'');
+const storyLabel=t=>{const n=D.reader.chapters[t.id].length;return n+' глав'+(n%100>10&&n%100<15?'':n%10===1?'а':[2,3,4].includes(n%10)?'ы':'')};
 const countSources=n=>n+' '+(n%100>=11&&n%100<=14?'источников':n%10===1?'источник':[2,3,4].includes(n%10)?'источника':'источников');
 function articlePage(t){
  const chapters=D.reader.chapters[t.id],ref=D.reader.links[t.id];
  const content=t.body.map((p,i)=>{
-  const s=S[ref[i]];
-  return fold('<em>'+pad(i+1)+'</em>'+esc(chapters[i]),prose(p)+(s?'<div class="evidence">'+srcRow(s)+'</div>':''),'',i===0,'part')
+  const sources=[].concat(ref[i]||[]).map(k=>S[k]).filter(Boolean);
+  return fold('<em>'+pad(i+1)+'</em>'+esc(chapters[i]),prose(p)+(sources.length?'<div class="evidence">'+(sources.length>1?list(sources.map(srcRow)):srcRow(sources[0]))+'</div>':''),'',i===0,'part')
  }).join('');
  const rows=[...new Set(t.refs)].map(k=>srcRow(S[k]));
  return '<span class="tag">'+ic('stories')+esc(t.scope||side[t.side])+' · '+storyLabel(t)+'</span><h2>'+esc(t.title)+'</h2><p class="introline">'+esc(t.intro)+'</p>'+
@@ -663,11 +683,11 @@ function articlePage(t){
 function personContent(p){
  const links=D.R.filter(r=>r.a===p.id||r.b===p.id).map(r=>{
   let forward=r.a===p.id,o=P[forward?r.b:r.a],f=o.gender==='F';
-  let name=r.how==='relative-of'?'Родство по матери':r.how==='mother-in-law-of'?(forward?'Зять':'Тёща'):r.how==='grandparent-of'?(forward?(f?'Внучка':'Внук'):(f?'Бабушка':'Дедушка')):r.how==='parent-of'?(forward?(f?'Дочь':'Сын'):(f?'Мать':'Отец')):r.how==='spouse-of'?(f?'Жена':'Муж'):(f?'Сестра':'Брат');
+  let name=r.how==='relative-of'?(r.b==='pt'?'Родство по рассказу семьи':'Родство по матери'):r.how==='mother-in-law-of'?(forward?'Зять':'Тёща'):r.how==='grandparent-of'?(forward?(f?'Внучка':'Внук'):(f?'Бабушка':'Дедушка')):r.how==='parent-of'?(forward?(f?'Дочь':'Сын'):(f?'Мать':'Отец')):r.how==='spouse-of'?(f?'Жена':'Муж'):(f?'Сестра':'Брат');
   return {r,o,name,link:row(o.name,name,'data-open="p/'+o.id+'"',av(o))}
  });
  const texts=D.T.filter(t=>t.who.includes(p.id)),shots=D.reader.shots[p.id]||[];
- const compare=({fighter:['unc','polk14','war14'],war14:['polk14','fighter'],polk14:['fighter','war14','sem25'],vp11:['vladik'],vladik:['vp11'],sem25:['polk14'],gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['fighter','se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
+ const compare=D.reader.other[p.id]||({mt:['mt2'],mt2:['mt'],fighter:['unc','polk14','war14'],war14:['polk14','fighter'],polk14:['fighter','war14','sem25'],vp11:['vladik'],vladik:['vp11'],sem25:['polk14'],gran:['gmom','m'],m:['gran','gmom'],gmom:['gran','m'],gd:['ifather','i'],ifather:['gd','i','ii'],i:['gd','ifather'],ii:['ifather'],yu:['ys'],ys:['yu'],se:['unc'],unc:['fighter','se'],ge:['gson'],gson:['ge'],zr:['min','zsing'],min:['zr'],zsing:['zr']})[p.id];
  const tabs={main:'Главное'};
  if(links.length||compare)tabs.kin='Родные';
  tabs.refs='Источники';
@@ -682,7 +702,7 @@ function personContent(p){
  }else if(current==='refs'){
   const priority=new Set([...(D.reader.tracks[p.id]||[]).map(v=>v[2]),...shots]);
   const refs=[...new Set(p.refs)].sort((a,b)=>Number(priority.has(b))-Number(priority.has(a)));
-  content=(shots.length?group('Фотографии из газет',list(shots.map(id=>srcRow(S[id])))):'')+
+  content=(shots.length?group('Фотографии',list(shots.map(id=>srcRow(S[id])))):'')+
     group('Все источники · '+refs.length,portions(refs.map(id=>srcRow(S[id]))))+
     (p.id==='ge'?action('Лист о семье · PDF','data-file="sheet"','download'):'')
  }else{
@@ -698,7 +718,7 @@ function shortDescription(s){
 }
 function relatedSheets(id){
  const sets=[['polk','served'],['film1','film2','lookup'],['malK','malV','par14'],['mxolmother12','max09'],['mxvladmas11','mxvladpool11'],['zg','vote17','work00'],['mother04','kxmar04','mother04b'],['max09','kxmax09'],['ob2','kxivan12','ob1'],['zmem','kxzina20'],['mxhorse09','mxreply09'],['mxdeleg09','mxhalit02'],['tp61','tvoice','txhonor'],['txquarter','txmay'],['set','t62lead','tree'],['bros','bros2'],['ivan75','ivanissue','gfather']];
- const ids=sets.find(x=>x.includes(id))||[];
+ const ids=[...new Set([...sets,...D.reader.related].filter(x=>x.includes(id)).flat())];
  return ids.length?group('Сверить с другой страницей',list(ids.filter(k=>k!==id).map(k=>srcRow(S[k])))):''
 }
 function familyCheck(){
@@ -712,7 +732,7 @@ function guidePage(){
  const chunks=D.reader.guide;
  const links=chunks.map(([h],i)=>'<button data-chapter="'+i+'"><span>'+pad(i+1)+'</span>'+esc(h)+'</button>').join('');
  const blocks=chunks.map(([title,paras,ids,refs],i)=>{
-  let photo=({3:'t',4:'ge',6:'polk14'})[i];
+  let photo=({3:'t',4:'ge',6:'polk14',8:'pt'})[i];
   return '<section class="nblock" id="ch'+i+'" tabindex="-1"><h2><span>'+pad(i+1)+'</span>'+esc(title)+'</h2>'+
    (photo?'<button class="inlineface" data-photo="true" data-open="s/'+D.reader.faces[photo][0]+'" aria-label="Открыть фотографию">'+crop(D.reader.faces[photo],'fphoto')+'</button>':'')+
    paras.map(p=>'<p>'+esc(p)+'</p>').join('')+
@@ -748,10 +768,20 @@ document.addEventListener('click',e=>{
  }
 });
 
+function batchLink(){
+ const n=D.reader.batch.length;
+ const unit=n%100>=11&&n%100<=14?'сканов':n%10===1?'скан':[2,3,4].includes(n%10)?'скана':'сканов';
+ return action('Открыть '+n+' '+unit,'data-do="batch"','image','secondary')
+}
+function latestLeaves(){
+ const cover=crop([D.reader.frames.fil[0],26,83.8,29],'print');
+ return '<section class="latest-leaves" aria-label="Последнее пополнение"><button class="browse" data-do="added">'+cover+'<span class="leadcopy"><strong>Новые находки</strong><small>'+esc(D.reader.leavesTitle)+'</small></span>'+ic('right')+'</button>'+batchLink()+'</section>'
+}
+
 function personPage(p){return personContent(p)}
 function sourcePage(s){
  const peers=D.P.filter(p=>p.refs.includes(s.id));
- const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):['tvoice','roman11'].includes(s.id)?action('Портрет','data-do="portrait"','','pill'):''):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
+ const viewer=s.scan?`<div class="toolbar"><button class="circle" data-do="out" aria-label="Уменьшить">${ic('minus')}</button><span class="toolnum">100%</span><button class="circle" data-do="in" aria-label="Увеличить">${ic('plus')}</button>${s.box?action(s.id==='t94'?'Переезд':s.markLabel||'К записи','data-do="target"','target','pill')+(s.id==='t94'?action('Внуки','data-do="grand"','','pill'):['tvoice','roman11'].includes(s.id)?action('Портрет','data-do="portrait"','','pill'):''):''}${s.extraBox?action(esc(s.extraLabel),'data-do="othermark"','','pill'):''}${action('Весь лист','data-do="fit"','','pill')}</div><div class="paper"><div class="viewport" tabindex="0" aria-label="Лист документа"><div class="frame"><span class="loading">Открываем лист…</span></div></div></div>`:'';
  return `<span class="tag">${ic('calendar')}${strip([s.date,s.kind])}</span><h2>${s.title}</h2><p class="small">${s.ref}</p>${shortDescription(s)}`+viewer+relatedSheets(s.id)+
  (s.url?`<div class="inline">${external(s.url,s.kind==='Описи'?'Открыть опись':'Открыть источник')}${s.scan?action('Сохранить лист','data-do="scan"','download','text'):''}</div>`:'')+
  (peers.length?group('Связанные записи',people(peers)):'')
@@ -792,7 +822,13 @@ function setZoom(z,move=false){
  if(move&&box)center=[(box[0]+box[2]/2)/100,(box[1]+box[3]/2)/100];
  vp.scrollTo({left:center[0]*fr.clientWidth-vp.clientWidth/2,top:center[1]*fr.clientHeight-vp.clientHeight/2})
 }
-function target(){let s=S[trail.at(-1).key.split('/')[1]];if(s?.box&&$('.mark')){let [x,y,w,h]=s.box;$('.mark').style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'}if(s?.box)setZoom(Math.min(5,Math.round(1000/s.box[2])*.1),true)}
+function target(){let s=S[trail.at(-1).key.split('/')[1]];if(s?.box&&$('.mark')){let [x,y,w,h]=s.box;$('.mark').style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'}if(s?.box){setZoom(Math.min(5,Math.round(1000/s.box[2])*.1),true);
+  const mark=$('.mark'),bar=$('.toolbar');
+  if(mark&&bar&&mark.getBoundingClientRect().bottom>sheet.getBoundingClientRect().bottom-20){
+   const spare=bar.getBoundingClientRect().top-sheet.getBoundingClientRect().top-6;
+   if(spare>0)sheet.scrollTop+=Math.min(spare,mark.getBoundingClientRect().bottom-sheet.getBoundingClientRect().bottom+68)
+  }
+ }}
 async function loadPage(s,key){
  const fr=$('.frame');zoom=1;
  try{
@@ -830,6 +866,9 @@ document.addEventListener('click',async e=>{
  else if(d.file==='sheet')download(base64(D.exports.sheet),'Family.pdf','application/pdf');
  else if(d.file)download(base64(D.exports[d.file]),d.file==='csv'?'Sources.csv':'Family.'+d.file);
  else switch(d.do){
+  case 'added':storyView='added';render('stories');break;
+  case 'batch':section='docs';category='batch';render('archive');break;
+  case 'othermark':{let s=S[id],box=s.box;s.box=s.extraBox;target();s.box=box;break}
   case 'press':section='press';pressYear='all';render('archive');break;
   case 'search':pop('find');break;
   case 'close':endDialog();break;
